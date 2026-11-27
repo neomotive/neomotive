@@ -1,0 +1,942 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1650" width="2400" height="1650">
+<defs>
+
+        <!-- Resistor Horizontal -->
+        <g id="resistor-h">
+            <line x1="-25" y1="0" x2="-16" y2="0" stroke="#0f172a" stroke-width="2" fill="none"/>
+            <polyline points="-16,0 -12,-6 -6,6 0,-6 6,6 12,-6 16,0" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="16" y1="0" x2="25" y2="0" stroke="#0f172a" stroke-width="2" fill="none"/>
+        </g>
+        
+        <!-- Resistor Vertical -->
+        <g id="resistor-v">
+            <line x1="0" y1="-25" x2="0" y2="-16" stroke="#0f172a" stroke-width="2" fill="none"/>
+            <polyline points="0,-16 -6,-12 6,-6 -6,0 6,6 -6,12 0,16" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="0" y1="16" x2="0" y2="25" stroke="#0f172a" stroke-width="2" fill="none"/>
+        </g>
+
+        <!-- Capacitor Non-polarized Vertical -->
+        <g id="cap-v">
+            <line x1="0" y1="-20" x2="0" y2="-5" stroke="#0f172a" stroke-width="2" fill="none"/>
+            <line x1="-12" y1="-5" x2="12" y2="-5" stroke="#0f172a" stroke-width="2" fill="none"/>
+            <line x1="-12" y1="5" x2="12" y2="5" stroke="#0f172a" stroke-width="2" fill="none"/>
+            <line x1="0" y1="5" x2="0" y2="20" stroke="#0f172a" stroke-width="2" fill="none"/>
+        </g>
+
+        <!-- Polarized Electrolytic Capacitor Vertical -->
+        <g id="cap-pol-v">
+            <line x1="0" y1="-22" x2="0" y2="-6" stroke="#0f172a" stroke-width="2" fill="none"/>
+            <line x1="-13" y1="-6" x2="13" y2="-6" stroke="#0f172a" stroke-width="2.5" fill="none"/>
+            <path d="M -13,6 Q 0,13 13,6" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <line x1="0" y1="9.5" x2="0" y2="22" stroke="#0f172a" stroke-width="2" fill="none"/>
+            <text x="7" y="-8" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="bold" fill="#b91c1c">+</text>
+        </g>
+
+        <!-- AGND (Analog Ground - triangle with label) -->
+        <g id="agnd">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#16a34a" stroke-width="2" fill="none"/>
+            <polygon points="-9,8 9,8 0,19" fill="#16a34a" stroke="#16a34a" stroke-width="1"/>
+            <text x="11" y="16" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#15803d">AGND</text>
+        </g>
+
+        <!-- PGND (Power Ground - 3 horizontal bars) -->
+        <g id="pgnd">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#334155" stroke-width="2.2" fill="none"/>
+            <line x1="-13" y1="8" x2="13" y2="8" stroke="#334155" stroke-width="2.5" fill="none"/>
+            <line x1="-8" y1="13" x2="8" y2="13" stroke="#334155" stroke-width="2" fill="none"/>
+            <line x1="-4" y1="18" x2="4" y2="18" stroke="#334155" stroke-width="1.8" fill="none"/>
+            <text x="15" y="15" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#1e293b">PGND</text>
+        </g>
+
+        <!-- Case/Chassis Ground -->
+        <g id="case-gnd">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="2" fill="none"/>
+            <line x1="-12" y1="8" x2="12" y2="8" stroke="#475569" stroke-width="2" fill="none"/>
+            <line x1="-10" y1="12" x2="-6" y2="8" stroke="#475569" stroke-width="1.5" fill="none"/>
+            <line x1="-5" y1="12" x2="-1" y2="8" stroke="#475569" stroke-width="1.5" fill="none"/>
+            <line x1="0" y1="12" x2="4" y2="8" stroke="#475569" stroke-width="1.5" fill="none"/>
+            <line x1="5" y1="12" x2="9" y2="8" stroke="#475569" stroke-width="1.5" fill="none"/>
+            <text x="14" y="12" font-family="Consolas, monospace" font-size="9" fill="#475569">CASE</text>
+        </g>
+
+        <!-- Ferrite Bead Horizontal -->
+        <g id="ferrite-h">
+            <line x1="-20" y1="0" x2="-14" y2="0" stroke="#0f172a" stroke-width="2" fill="none"/>
+            <rect x="-14" y="-7" width="28" height="14" rx="3" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="-14" y1="0" x2="14" y2="0" stroke="#475569" stroke-width="1.5" stroke-dasharray="2 2" fill="none"/>
+            <line x1="14" y1="0" x2="20" y2="0" stroke="#0f172a" stroke-width="2" fill="none"/>
+        </g>
+
+        <!-- Ferrite Bead Vertical -->
+        <g id="ferrite-v">
+            <line x1="0" y1="-20" x2="0" y2="-14" stroke="#0f172a" stroke-width="2" fill="none"/>
+            <rect x="-7" y="-14" width="14" height="28" rx="3" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="0" y1="-14" x2="0" y2="14" stroke="#475569" stroke-width="1.5" stroke-dasharray="2 2" fill="none"/>
+            <line x1="0" y1="14" x2="0" y2="20" stroke="#0f172a" stroke-width="2" fill="none"/>
+        </g>
+
+        <!-- Zener Diode Vertical (Cathode top with bent bar) -->
+        <g id="zener-v-up">
+            <line x1="0" y1="20" x2="0" y2="8" stroke="#0f172a" stroke-width="2" fill="none"/>
+            <polygon points="-8,8 8,8 0,-8" fill="#0f172a" stroke="#0f172a" stroke-width="1"/>
+            <polyline points="-11,-4 -8,-8 8,-8 11,-12" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <line x1="0" y1="-8" x2="0" y2="-20" stroke="#0f172a" stroke-width="2" fill="none"/>
+        </g>
+
+        <!-- Unidirectional TVS Vertical (Cathode top) -->
+        <g id="tvs-uni-v">
+            <line x1="0" y1="20" x2="0" y2="8" stroke="#0f172a" stroke-width="2" fill="none"/>
+            <polygon points="-8,8 8,8 0,-8" fill="#0f172a" stroke="#0f172a" stroke-width="1"/>
+            <polyline points="-11,-4 -8,-8 8,-8 11,-12" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <line x1="0" y1="-8" x2="0" y2="-20" stroke="#0f172a" stroke-width="2" fill="none"/>
+        </g>
+
+        <!-- Bidirectional TVS Vertical -->
+        <g id="tvs-bi-v">
+            <line x1="0" y1="-24" x2="0" y2="-10" stroke="#0f172a" stroke-width="2" fill="none"/>
+            <polygon points="-8,-10 8,-10 0,0" fill="#0f172a" stroke="#0f172a" stroke-width="1"/>
+            <polyline points="-11,-4 -8,0 8,0 11,4" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <polygon points="-8,10 8,10 0,0" fill="#0f172a" stroke="#0f172a" stroke-width="1"/>
+            <line x1="0" y1="10" x2="0" y2="24" stroke="#0f172a" stroke-width="2" fill="none"/>
+        </g>
+
+        <!-- BAT54S Dual Schottky Clamp Package Symbol -->
+        <g id="bat54s">
+            <rect x="-24" y="-30" width="48" height="60" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+            <text x="0" y="-34" font-family="Consolas, monospace" font-size="9" font-weight="bold" fill="#334155" text-anchor="middle">BAT54S</text>
+            <!-- Diode 1 (AGND to Signal) -->
+            <line x1="0" y1="26" x2="0" y2="12" stroke="#0f172a" stroke-width="1.5" fill="none"/>
+            <polygon points="-6,12 6,12 0,2" fill="#0f172a"/>
+            <polyline points="-8,0 -6,2 6,2 8,4" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+            <line x1="0" y1="2" x2="0" y2="-2" stroke="#0f172a" stroke-width="1.5" fill="none"/>
+            <!-- Diode 2 (Signal to +5V) -->
+            <polygon points="-6,-2 6,-2 0,-12" fill="#0f172a"/>
+            <polyline points="-8,-14 -6,-12 6,-12 8,-10" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+            <line x1="0" y1="-12" x2="0" y2="-26" stroke="#0f172a" stroke-width="1.5" fill="none"/>
+            <!-- Center tap out to left -->
+            <line x1="0" y1="0" x2="-24" y2="0" stroke="#0f172a" stroke-width="1.5" fill="none"/>
+            <circle cx="0" cy="0" r="2.5" fill="#0f172a"/>
+            <text x="6" y="24" font-family="Consolas, monospace" font-size="8" fill="#64748b">1(AGND)</text>
+            <text x="6" y="-18" font-family="Consolas, monospace" font-size="8" fill="#64748b">2(+5V)</text>
+            <text x="-16" y="-5" font-family="Consolas, monospace" font-size="8" fill="#64748b">3</text>
+        </g>
+
+        <!-- Clean Relay SPDT Symbol: Left Inputs (Coil, NC, NO), Right Output (COM) -->
+        <g id="relay-spdt-clean">
+            <rect x="-45" y="-50" width="90" height="100" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+            <!-- Coil at top -->
+            <path d="M -30,-30 C -30,-22 -22,-22 -22,-30 C -22,-22 -14,-22 -14,-30 C -14,-22 -6,-22 -6,-30" fill="none" stroke="#2563eb" stroke-width="2"/>
+            <line x1="-45" y1="-30" x2="-30" y2="-30" stroke="#2563eb" stroke-width="2" fill="none"/>
+            <line x1="-6" y1="-30" x2="0" y2="-30" stroke="#2563eb" stroke-width="2" fill="none"/>
+            <text x="-20" y="-37" font-family="Consolas, monospace" font-size="8.5" fill="#2563eb" text-anchor="middle">COIL</text>
+            
+            <!-- NC Contact (Top Left) -->
+            <line x1="-45" y1="-5" x2="-25" y2="-5" stroke="#0f172a" stroke-width="2" fill="none"/>
+            <circle cx="-25" cy="-5" r="3" fill="#0f172a"/>
+            <text x="-40" y="-10" font-family="Consolas, monospace" font-size="9" font-weight="bold" fill="#0f172a">NC</text>
+            
+            <!-- NO Contact (Bottom Left) -->
+            <line x1="-45" y1="30" x2="-25" y2="30" stroke="#0f172a" stroke-width="2" fill="none"/>
+            <circle cx="-25" cy="30" r="3" fill="#0f172a"/>
+            <text x="-40" y="25" font-family="Consolas, monospace" font-size="9" font-weight="bold" fill="#0f172a">NO</text>
+            
+            <!-- COM Terminal (Right) -->
+            <line x1="25" y1="12" x2="45" y2="12" stroke="#0f172a" stroke-width="2" fill="none"/>
+            <circle cx="25" cy="12" r="3" fill="#0f172a"/>
+            <text x="38" y="6" font-family="Consolas, monospace" font-size="9" font-weight="bold" fill="#0f172a" text-anchor="end">COM</text>
+            
+            <!-- Moving Armature: default connects to NC -->
+            <line x1="25" y1="12" x2="-22" y2="-3" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </g>
+    
+</defs>
+<rect x="0" y="0" width="2400" height="1650" fill="#ffffff"/>
+<rect x="30" y="30" width="2340" height="1590" fill="none" stroke="#0f172a" stroke-width="3.5"/>
+<rect x="40" y="40" width="2320" height="1570" fill="none" stroke="#334155" stroke-width="1.2"/>
+<text x="233.33333333333334" y="37" font-family="Consolas, monospace" font-size="9" fill="#64748b" text-anchor="middle">1</text>
+<text x="233.33333333333334" y="1618" font-family="Consolas, monospace" font-size="9" fill="#64748b" text-anchor="middle">1</text>
+<text x="620.0" y="37" font-family="Consolas, monospace" font-size="9" fill="#64748b" text-anchor="middle">2</text>
+<text x="620.0" y="1618" font-family="Consolas, monospace" font-size="9" fill="#64748b" text-anchor="middle">2</text>
+<text x="1006.6666666666667" y="37" font-family="Consolas, monospace" font-size="9" fill="#64748b" text-anchor="middle">3</text>
+<text x="1006.6666666666667" y="1618" font-family="Consolas, monospace" font-size="9" fill="#64748b" text-anchor="middle">3</text>
+<text x="1393.3333333333333" y="37" font-family="Consolas, monospace" font-size="9" fill="#64748b" text-anchor="middle">4</text>
+<text x="1393.3333333333333" y="1618" font-family="Consolas, monospace" font-size="9" fill="#64748b" text-anchor="middle">4</text>
+<text x="1780.0" y="37" font-family="Consolas, monospace" font-size="9" fill="#64748b" text-anchor="middle">5</text>
+<text x="1780.0" y="1618" font-family="Consolas, monospace" font-size="9" fill="#64748b" text-anchor="middle">5</text>
+<text x="2166.666666666667" y="37" font-family="Consolas, monospace" font-size="9" fill="#64748b" text-anchor="middle">6</text>
+<text x="2166.666666666667" y="1618" font-family="Consolas, monospace" font-size="9" fill="#64748b" text-anchor="middle">6</text>
+<text x="35" y="239.25" font-family="Consolas, monospace" font-size="9" fill="#64748b" text-anchor="middle">A</text>
+<text x="2365" y="239.25" font-family="Consolas, monospace" font-size="9" fill="#64748b" text-anchor="middle">A</text>
+<text x="35" y="631.75" font-family="Consolas, monospace" font-size="9" fill="#64748b" text-anchor="middle">B</text>
+<text x="2365" y="631.75" font-family="Consolas, monospace" font-size="9" fill="#64748b" text-anchor="middle">B</text>
+<text x="35" y="1024.25" font-family="Consolas, monospace" font-size="9" fill="#64748b" text-anchor="middle">C</text>
+<text x="2365" y="1024.25" font-family="Consolas, monospace" font-size="9" fill="#64748b" text-anchor="middle">C</text>
+<text x="35" y="1416.75" font-family="Consolas, monospace" font-size="9" fill="#64748b" text-anchor="middle">D</text>
+<text x="2365" y="1416.75" font-family="Consolas, monospace" font-size="9" fill="#64748b" text-anchor="middle">D</text>
+
+    <g id="title-block">
+        <rect x="1870" y="1470" width="490" height="140" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/>
+        <line x1="1870" y1="1510" x2="2360" y2="1510" stroke="#1e293b" stroke-width="1" fill="none"/>
+        <line x1="1870" y1="1545" x2="2360" y2="1545" stroke="#1e293b" stroke-width="1" fill="none"/>
+        <line x1="1870" y1="1575" x2="2360" y2="1575" stroke="#1e293b" stroke-width="1" fill="none"/>
+        <line x1="2160" y1="1510" x2="2160" y2="1610" stroke="#1e293b" stroke-width="1" fill="none"/>
+        <line x1="2260" y1="1545" x2="2260" y2="1610" stroke="#1e293b" stroke-width="1" fill="none"/>
+        
+        <text x="1885" y="1496" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="900" fill="#0f172a" letter-spacing="1.5">NEOMOTIVE CONTROLS</text>
+        <text x="2345" y="1495" font-family="Consolas, monospace" font-size="10.5" font-weight="bold" fill="#0284c7" text-anchor="end">OPEN-HARDWARE</text>
+        
+        <text x="1885" y="1532" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="bold" fill="#1e3a8a">NP263HD TCCM CONTROLLER</text>
+        
+        <text x="1885" y="1563" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#475569">MCU: Arduino Nano (ATmega328, 5V)</text>
+        <text x="1885" y="1594" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#475569">DOC REF: doc/schematic.md</text>
+        
+        <text x="2170" y="1528" font-family="Consolas, monospace" font-size="9.5" fill="#64748b">REVISION</text>
+        <text x="2170" y="1540" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#0f172a">REV 1.0</text>
+        
+        <text x="2170" y="1562" font-family="Consolas, monospace" font-size="9.5" fill="#64748b">DATE</text>
+        <text x="2170" y="1573" font-family="Consolas, monospace" font-size="10.5" font-weight="bold" fill="#0f172a">2026-11-08</text>
+        
+        <text x="2270" y="1562" font-family="Consolas, monospace" font-size="9.5" fill="#64748b">SHEET</text>
+        <text x="2270" y="1573" font-family="Consolas, monospace" font-size="10.5" font-weight="bold" fill="#0f172a">1 OF 1</text>
+        
+        <text x="2170" y="1594" font-family="Consolas, monospace" font-size="9.5" fill="#64748b">STATUS: <tspan font-weight="bold" fill="#15803d">RELEASED</tspan></text>
+    </g>
+    
+<rect x="55" y="55" width="670" height="430" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="70" y="80" font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#1e3a8a" letter-spacing="0.5">1. POWER INPUT, REVERSE-POLARITY &amp; 5V BUCK REGULATOR</text>
+<rect x="750" y="55" width="560" height="740" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="765" y="80" font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#1e3a8a" letter-spacing="0.5">2. MCU — ARDUINO NANO (ATmega328, 5V)</text>
+<rect x="55" y="505" width="670" height="290" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="70" y="530" font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#1e3a8a" letter-spacing="0.5">3. 4WD MODE SWITCH FRONT-END (→ A0)</text>
+<rect x="55" y="815" width="670" height="300" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="70" y="840" font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#1e3a8a" letter-spacing="0.5">4. POSITION ENCODER FRONT-END (→ A1)</text>
+<rect x="55" y="1135" width="670" height="210" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="70" y="1160" font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#1e3a8a" letter-spacing="0.5">5. NEUTRAL SAFETY INPUT (GS3000 → D2)</text>
+<rect x="1340" y="55" width="995" height="660" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1355" y="80" font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#1e3a8a" letter-spacing="0.5">6. MOTOR DRIVER (2-RELAY H-BRIDGE) &amp; SUPPRESSION</text>
+<rect x="1340" y="735" width="995" height="290" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1355" y="760" font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#1e3a8a" letter-spacing="0.5">7. INDICATOR LAMP DRIVERS (ULN2003A, D5–D8) [PROVISIONAL]</text>
+<rect x="55" y="1365" width="1770" height="230" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="70" y="1390" font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#1e3a8a" letter-spacing="0.5">8. GROUNDING ARCHITECTURE &amp; BILL OF MATERIALS (BOM)</text>
+
+    <g id="J1-connector">
+        <rect x="80" y="130" width="100" height="85" rx="5" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+        <text x="130" y="148" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#92400e" text-anchor="middle">J1 (HARNESS)</text>
+        <circle cx="165" cy="170" r="4" fill="#b91c1c"/>
+        <text x="90" y="174" font-family="Consolas, monospace" font-size="10.5" font-weight="bold" fill="#0f172a">1: +12V</text>
+        <circle cx="165" cy="198" r="4" fill="#334155"/>
+        <text x="90" y="202" font-family="Consolas, monospace" font-size="10.5" font-weight="bold" fill="#0f172a">2: PGND</text>
+        <text x="130" y="233" font-family="Consolas, monospace" font-size="9.5" fill="#dc2626" text-anchor="middle">EXT FUSE ~5A</text>
+    </g>
+    
+<line x1="165" y1="170" x2="210" y2="170" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#ferrite-h" x="230" y="170"/>
+<text x="230" y="158" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">FB1</text>
+<text x="230" y="172" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Ferrite (EMI)</text>
+<line x1="250" y1="170" x2="316" y2="170" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="325" cy="170" r="3.5" fill="#dc2626"/>
+
+    <g id="Q1-pmos">
+        <rect x="315" y="145" width="50" height="50" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+        <text x="340" y="141" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">Q1</text>
+        <text x="340" y="208" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle">P-FET (≥40V, 5A)</text>
+        <text x="323" y="160" font-family="Consolas, monospace" font-size="9" fill="#475569">S</text>
+        <text x="352" y="160" font-family="Consolas, monospace" font-size="9" fill="#475569">D</text>
+        <text x="336" y="188" font-family="Consolas, monospace" font-size="9" fill="#475569">G</text>
+        <path d="M 325,170 L 335,170 M 335,158 L 335,182 M 345,158 L 345,182 M 345,170 L 355,170" stroke="#0f172a" stroke-width="1.8" fill="none"/>
+        <line x1="340" y1="175" x2="340" y2="195" stroke="#0f172a" stroke-width="1.8" fill="none"/>
+    </g>
+    
+<line x1="340" y1="195" x2="340" y2="250" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="325" y1="170" x2="325" y2="250" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="325" cy="250" r="3.5" fill="#0f172a"/>
+<line x1="325" y1="220" x2="285" y2="220" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="325" cy="220" r="3.5" fill="#0f172a"/>
+<use href="#resistor-h" x="260" y="220"/>
+<text x="260" y="208" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">R1</text>
+<text x="260" y="222" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle">100k</text>
+<line x1="235" y1="220" x2="220" y2="220" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="220" y1="220" x2="220" y2="280" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#zener-v-up" x="260" y="265"/>
+<text x="242" y="266" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="end">D1</text>
+<text x="242" y="280" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="end">15V Zener</text>
+<line x1="260" y1="245" x2="325" y2="245" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="325" cy="245" r="3.5" fill="#0f172a"/>
+<line x1="260" y1="285" x2="220" y2="285" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="340" y1="250" x2="220" y2="250" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="340" cy="250" r="3.5" fill="#0f172a"/>
+<line x1="220" y1="285" x2="220" y2="305" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#pgnd" x="220" y="305"/>
+<line x1="365" y1="170" x2="700" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="375" y="160" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#b91c1c">VBAT (+12V PROT BUS)</text>
+<circle cx="450" cy="170" r="3.5" fill="#dc2626"/>
+<line x1="450" y1="170" x2="450" y2="210" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#tvs-uni-v" x="450" y="230"/>
+<text x="465" y="226" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="start">TVS1</text>
+<text x="465" y="240" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="start">SMCJ26A (24V)</text>
+<line x1="450" y1="250" x2="450" y2="275" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#pgnd" x="450" y="275"/>
+<circle cx="525" cy="170" r="3.5" fill="#dc2626"/>
+<line x1="525" y1="170" x2="525" y2="210" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#cap-pol-v" x="525" y="232"/>
+<text x="540" y="226" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="start">C1</text>
+<text x="540" y="240" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="start">100µF 50V</text>
+<line x1="525" y1="254" x2="525" y2="275" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#pgnd" x="525" y="275"/>
+<circle cx="585" cy="170" r="3.5" fill="#dc2626"/>
+<line x1="585" y1="170" x2="585" y2="210" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#cap-v" x="585" y="230"/>
+<text x="600" y="226" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="start">C2</text>
+<text x="600" y="240" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="start">100nF</text>
+<line x1="585" y1="250" x2="585" y2="275" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#pgnd" x="585" y="275"/>
+<circle cx="660" cy="170" r="3.5" fill="#dc2626"/>
+<line x1="660" y1="170" x2="660" y2="40" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="660" y1="40" x2="1400" y2="40" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="670" y="35" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#b91c1c">VBAT → MOTOR RELAY FEED (SEC 6)</text>
+<circle cx="240" cy="170" r="3.5" fill="#dc2626"/>
+<line x1="240" y1="170" x2="240" y2="330" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#ferrite-v" x="240" y="350"/>
+<text x="260" y="346" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="start">FB2</text>
+<text x="260" y="360" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="start">Ferrite</text>
+<line x1="240" y1="370" x2="240" y2="390" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="240" cy="390" r="3.5" fill="#dc2626"/>
+<line x1="240" y1="390" x2="180" y2="390" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#cap-v" x="180" y="415"/>
+<text x="165" y="413" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="end">C3</text>
+<text x="165" y="427" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="end">10µF</text>
+<line x1="180" y1="435" x2="180" y2="455" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#pgnd" x="180" y="455"/>
+
+    <g id="U2-LM2596">
+        <rect x="270" y="360" width="160" height="90" rx="6" fill="#f0f7ff" stroke="#2563eb" stroke-width="1.8"/>
+        <text x="350" y="384" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e40af" text-anchor="middle">U2: LM2596 BUCK</text>
+        <text x="350" y="400" font-family="Consolas, monospace" font-size="10" fill="#475569" text-anchor="middle">12V → 5V DC-DC</text>
+        <text x="280" y="425" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#b91c1c">IN+</text>
+        <text x="350" y="440" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#334155" text-anchor="middle">GND</text>
+        <text x="420" y="425" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ea580c" text-anchor="end">OUT+</text>
+    </g>
+    
+<line x1="240" y1="390" x2="270" y2="420" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="350" y1="450" x2="350" y2="465" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <g id="star-ground-point">
+        <circle cx="350" cy="465" r="6" fill="#0f172a"/>
+        <rect x="280" y="475" width="140" height="35" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+        <text x="350" y="489" font-family="Consolas, monospace" font-size="10" font-weight="bold" fill="#92400e" text-anchor="middle">★ STAR GROUND</text>
+        <text x="350" y="501" font-family="Consolas, monospace" font-size="8.5" fill="#78350f" text-anchor="middle">SINGLE BOND: AGND ↔ PGND</text>
+        <line x1="350" y1="465" x2="260" y2="465" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <use href="#agnd" x="260" y="465"/>
+        <line x1="350" y1="465" x2="440" y2="465" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <use href="#pgnd" x="440" y="465"/>
+    </g>
+    
+<line x1="430" y1="420" x2="460" y2="420" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#ferrite-h" x="480" y="420"/>
+<text x="480" y="408" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">FB3</text>
+<text x="480" y="422" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Ferrite</text>
+<line x1="500" y1="420" x2="680" y2="420" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="550" cy="420" r="3.5" fill="#ea580c"/>
+<use href="#cap-pol-v" x="550" y="460"/>
+<text x="565" y="456" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="start">C4</text>
+<text x="565" y="470" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="start">100µF</text>
+<line x1="550" y1="482" x2="550" y2="495" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#agnd" x="550" y="495"/>
+<circle cx="610" cy="420" r="3.5" fill="#ea580c"/>
+<use href="#cap-v" x="610" y="460"/>
+<text x="625" y="456" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="start">C5</text>
+<text x="625" y="470" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="start">100nF</text>
+<line x1="610" y1="480" x2="610" y2="495" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#agnd" x="610" y="495"/>
+<circle cx="680" cy="420" r="3.5" fill="#ea580c"/>
+<line x1="680" y1="420" x2="770" y2="420" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="640" y="412" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#c2410c">+5V BUS</text>
+
+    <g id="U1-Nano">
+        <rect x="820" y="110" width="420" height="650" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+        <rect x="830" y="120" width="400" height="45" rx="3" fill="#0284c7"/>
+        <text x="1030.0" y="144" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">U1: ARDUINO NANO</text>
+        <text x="1030.0" y="158" font-family="Consolas, monospace" font-size="11" fill="#e0f2fe" text-anchor="middle">ATmega328P (5V, 16MHz)</text>
+    </g>
+    
+
+        <line x1="820" y1="190" x2="795" y2="190" stroke="#0f172a" stroke-width="2" fill="none"/>
+        <circle cx="795" cy="190" r="3" fill="#0f172a"/>
+        <text x="828" y="194" font-family="Consolas, monospace" font-size="11" fill="#1e293b">5V</text>
+        <text x="875" y="194" font-family="Consolas, monospace" font-size="9.5" fill="#64748b">5V Power Rail Input</text>
+        
+
+        <line x1="820" y1="250" x2="795" y2="250" stroke="#0f172a" stroke-width="2" fill="none"/>
+        <circle cx="795" cy="250" r="3" fill="#0f172a"/>
+        <text x="828" y="254" font-family="Consolas, monospace" font-size="11" fill="#1e293b">GND</text>
+        <text x="875" y="254" font-family="Consolas, monospace" font-size="9.5" fill="#64748b">AGND System Ground</text>
+        
+
+        <line x1="820" y1="310" x2="795" y2="310" stroke="#0f172a" stroke-width="2" fill="none"/>
+        <circle cx="795" cy="310" r="3" fill="#0f172a"/>
+        <text x="828" y="314" font-family="Consolas, monospace" font-size="11" fill="#1e293b">AREF</text>
+        <text x="875" y="314" font-family="Consolas, monospace" font-size="9.5" fill="#64748b">Analog Ref (100nF to AGND)</text>
+        
+
+        <line x1="820" y1="370" x2="795" y2="370" stroke="#0f172a" stroke-width="2" fill="none"/>
+        <circle cx="795" cy="370" r="3" fill="#0f172a"/>
+        <text x="828" y="374" font-family="Consolas, monospace" font-size="11" fill="#1e293b">RESET</text>
+        <text x="875" y="374" font-family="Consolas, monospace" font-size="9.5" fill="#64748b">Reset (10k pull-up, 100nF)</text>
+        
+
+        <line x1="820" y1="450" x2="795" y2="450" stroke="#0f172a" stroke-width="2" fill="none"/>
+        <circle cx="795" cy="450" r="3" fill="#0f172a"/>
+        <text x="828" y="454" font-family="Consolas, monospace" font-size="11" fill="#1e293b">A0</text>
+        <text x="875" y="454" font-family="Consolas, monospace" font-size="9.5" fill="#64748b">4WD Switch Analog In</text>
+        
+
+        <line x1="820" y1="530" x2="795" y2="530" stroke="#0f172a" stroke-width="2" fill="none"/>
+        <circle cx="795" cy="530" r="3" fill="#0f172a"/>
+        <text x="828" y="534" font-family="Consolas, monospace" font-size="11" fill="#1e293b">A1</text>
+        <text x="875" y="534" font-family="Consolas, monospace" font-size="9.5" fill="#64748b">Encoder Position In</text>
+        
+
+        <line x1="820" y1="610" x2="795" y2="610" stroke="#0f172a" stroke-width="2" fill="none"/>
+        <circle cx="795" cy="610" r="3" fill="#0f172a"/>
+        <text x="828" y="614" font-family="Consolas, monospace" font-size="11" fill="#1e293b">A2</text>
+        <text x="875" y="614" font-family="Consolas, monospace" font-size="9.5" fill="#64748b">Motor Current Sense In</text>
+        
+
+        <line x1="820" y1="660" x2="795" y2="660" stroke="#0f172a" stroke-width="2" fill="none"/>
+        <circle cx="795" cy="660" r="3" fill="#0f172a"/>
+        <text x="828" y="664" font-family="Consolas, monospace" font-size="11" fill="#1e293b">A3</text>
+        <text x="875" y="664" font-family="Consolas, monospace" font-size="9.5" fill="#64748b">Spare Analog In</text>
+        
+
+        <line x1="820" y1="700" x2="795" y2="700" stroke="#0f172a" stroke-width="2" fill="none"/>
+        <circle cx="795" cy="700" r="3" fill="#0f172a"/>
+        <text x="828" y="704" font-family="Consolas, monospace" font-size="11" fill="#1e293b">A4</text>
+        <text x="875" y="704" font-family="Consolas, monospace" font-size="9.5" fill="#64748b">Spare (SDA)</text>
+        
+
+        <line x1="820" y1="740" x2="795" y2="740" stroke="#0f172a" stroke-width="2" fill="none"/>
+        <circle cx="795" cy="740" r="3" fill="#0f172a"/>
+        <text x="828" y="744" font-family="Consolas, monospace" font-size="11" fill="#1e293b">A5</text>
+        <text x="875" y="744" font-family="Consolas, monospace" font-size="9.5" fill="#64748b">Spare (SCL)</text>
+        
+
+        <line x1="1240" y1="190" x2="1265" y2="190" stroke="#0f172a" stroke-width="2" fill="none"/>
+        <circle cx="1265" cy="190" r="3" fill="#0f172a"/>
+        <text x="1232" y="194" font-family="Consolas, monospace" font-size="11" fill="#1e293b" text-anchor="end">D2</text>
+        <text x="1190" y="194" font-family="Consolas, monospace" font-size="9.5" fill="#64748b" text-anchor="end">Neutral-Safety Input (GS3000)</text>
+        
+
+        <line x1="1240" y1="250" x2="1265" y2="250" stroke="#0f172a" stroke-width="2" fill="none"/>
+        <circle cx="1265" cy="250" r="3" fill="#0f172a"/>
+        <text x="1232" y="254" font-family="Consolas, monospace" font-size="11" fill="#1e293b" text-anchor="end">D3</text>
+        <text x="1190" y="254" font-family="Consolas, monospace" font-size="9.5" fill="#64748b" text-anchor="end">Relay 1 IN (Direction A)</text>
+        
+
+        <line x1="1240" y1="300" x2="1265" y2="300" stroke="#0f172a" stroke-width="2" fill="none"/>
+        <circle cx="1265" cy="300" r="3" fill="#0f172a"/>
+        <text x="1232" y="304" font-family="Consolas, monospace" font-size="11" fill="#1e293b" text-anchor="end">D4</text>
+        <text x="1190" y="304" font-family="Consolas, monospace" font-size="9.5" fill="#64748b" text-anchor="end">Relay 2 IN (Direction B)</text>
+        
+
+        <line x1="1240" y1="370" x2="1265" y2="370" stroke="#0f172a" stroke-width="2" fill="none"/>
+        <circle cx="1265" cy="370" r="3" fill="#0f172a"/>
+        <text x="1232" y="374" font-family="Consolas, monospace" font-size="11" fill="#1e293b" text-anchor="end">D5</text>
+        <text x="1190" y="374" font-family="Consolas, monospace" font-size="9.5" fill="#64748b" text-anchor="end">4LO Indicator Driver</text>
+        
+
+        <line x1="1240" y1="410" x2="1265" y2="410" stroke="#0f172a" stroke-width="2" fill="none"/>
+        <circle cx="1265" cy="410" r="3" fill="#0f172a"/>
+        <text x="1232" y="414" font-family="Consolas, monospace" font-size="11" fill="#1e293b" text-anchor="end">D6</text>
+        <text x="1190" y="414" font-family="Consolas, monospace" font-size="9.5" fill="#64748b" text-anchor="end">Neutral Indicator Driver</text>
+        
+
+        <line x1="1240" y1="450" x2="1265" y2="450" stroke="#0f172a" stroke-width="2" fill="none"/>
+        <circle cx="1265" cy="450" r="3" fill="#0f172a"/>
+        <text x="1232" y="454" font-family="Consolas, monospace" font-size="11" fill="#1e293b" text-anchor="end">D7</text>
+        <text x="1190" y="454" font-family="Consolas, monospace" font-size="9.5" fill="#64748b" text-anchor="end">2HI Indicator Driver</text>
+        
+
+        <line x1="1240" y1="490" x2="1265" y2="490" stroke="#0f172a" stroke-width="2" fill="none"/>
+        <circle cx="1265" cy="490" r="3" fill="#0f172a"/>
+        <text x="1232" y="494" font-family="Consolas, monospace" font-size="11" fill="#1e293b" text-anchor="end">D8</text>
+        <text x="1190" y="494" font-family="Consolas, monospace" font-size="9.5" fill="#64748b" text-anchor="end">4HI Indicator Driver</text>
+        
+
+        <line x1="1240" y1="560" x2="1265" y2="560" stroke="#0f172a" stroke-width="2" fill="none"/>
+        <circle cx="1265" cy="560" r="3" fill="#0f172a"/>
+        <text x="1232" y="564" font-family="Consolas, monospace" font-size="11" fill="#1e293b" text-anchor="end">D13</text>
+        <text x="1190" y="564" font-family="Consolas, monospace" font-size="9.5" fill="#64748b" text-anchor="end">Onboard Status LED</text>
+        
+
+        <line x1="1240" y1="610" x2="1265" y2="610" stroke="#0f172a" stroke-width="2" fill="none"/>
+        <circle cx="1265" cy="610" r="3" fill="#0f172a"/>
+        <text x="1232" y="614" font-family="Consolas, monospace" font-size="11" fill="#1e293b" text-anchor="end">D9</text>
+        <text x="1190" y="614" font-family="Consolas, monospace" font-size="9.5" fill="#64748b" text-anchor="end">Spare Digital</text>
+        
+
+        <line x1="1240" y1="640" x2="1265" y2="640" stroke="#0f172a" stroke-width="2" fill="none"/>
+        <circle cx="1265" cy="640" r="3" fill="#0f172a"/>
+        <text x="1232" y="644" font-family="Consolas, monospace" font-size="11" fill="#1e293b" text-anchor="end">D10</text>
+        <text x="1190" y="644" font-family="Consolas, monospace" font-size="9.5" fill="#64748b" text-anchor="end">Spare Digital</text>
+        
+
+        <line x1="1240" y1="670" x2="1265" y2="670" stroke="#0f172a" stroke-width="2" fill="none"/>
+        <circle cx="1265" cy="670" r="3" fill="#0f172a"/>
+        <text x="1232" y="674" font-family="Consolas, monospace" font-size="11" fill="#1e293b" text-anchor="end">D11</text>
+        <text x="1190" y="674" font-family="Consolas, monospace" font-size="9.5" fill="#64748b" text-anchor="end">Spare Digital</text>
+        
+
+        <line x1="1240" y1="700" x2="1265" y2="700" stroke="#0f172a" stroke-width="2" fill="none"/>
+        <circle cx="1265" cy="700" r="3" fill="#0f172a"/>
+        <text x="1232" y="704" font-family="Consolas, monospace" font-size="11" fill="#1e293b" text-anchor="end">D12</text>
+        <text x="1190" y="704" font-family="Consolas, monospace" font-size="9.5" fill="#64748b" text-anchor="end">Spare Digital</text>
+        
+
+        <line x1="1240" y1="740" x2="1265" y2="740" stroke="#0f172a" stroke-width="2" fill="none"/>
+        <circle cx="1265" cy="740" r="3" fill="#0f172a"/>
+        <text x="1232" y="744" font-family="Consolas, monospace" font-size="11" fill="#1e293b" text-anchor="end">VIN</text>
+        <text x="1190" y="744" font-family="Consolas, monospace" font-size="9.5" fill="#64748b" text-anchor="end">Raw Vin (Not Used)</text>
+        
+<line x1="770" y1="420" x2="770" y2="190" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="770" y1="190" x2="795" y2="190" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="740" cy="190" r="3.5" fill="#ea580c"/>
+<use href="#cap-v" x="740" y="225"/>
+<text x="725" y="223" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="end">C6</text>
+<text x="725" y="237" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="end">10µF</text>
+<line x1="740" y1="245" x2="740" y2="260" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#agnd" x="740" y="260"/>
+<circle cx="785" cy="190" r="3.5" fill="#ea580c"/>
+<use href="#cap-v" x="785" y="225"/>
+<text x="800" y="223" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="start">C7</text>
+<text x="800" y="237" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="start">100nF</text>
+<line x1="785" y1="245" x2="785" y2="260" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#agnd" x="785" y="260"/>
+<line x1="795" y1="250" x2="710" y2="250" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#agnd" x="710" y="250"/>
+<line x1="795" y1="310" x2="740" y2="310" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#cap-v" x="740" y="335"/>
+<text x="725" y="335" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="end">C8</text>
+<text x="725" y="349" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="end">100nF</text>
+<line x1="740" y1="355" x2="740" y2="370" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#agnd" x="740" y="370"/>
+<line x1="795" y1="370" x2="780" y2="370" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="780" cy="370" r="3" fill="#0f172a"/>
+<use href="#resistor-v" x="780" y="405"/>
+<text x="795" y="405" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="start">R2</text>
+<text x="795" y="419" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="start">10k</text>
+<line x1="780" y1="430" x2="780" y2="445" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="780" cy="445" r="3" fill="#ea580c"/>
+<text x="765" y="450" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ea580c" text-anchor="end">+5V</text>
+<line x1="795" y1="610" x2="735" y2="610" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="735,602 655,602 640,610 655,618 735,618" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+<text x="692" y="614" font-family="Consolas, monospace" font-size="9.5" font-weight="bold" fill="#0369a1" text-anchor="middle">A2_ISENSE</text>
+
+    <g id="J2-connector">
+        <rect x="80" y="560" width="150" height="150" rx="5" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+        <text x="155" y="580" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="bold" fill="#92400e" text-anchor="middle">J2: 4WD SWITCH</text>
+        <text x="155" y="594" font-family="Consolas, monospace" font-size="9" fill="#78350f" text-anchor="middle">GM P/N 15284156</text>
+        
+        <circle cx="215" cy="615" r="4" fill="#94a3b8"/>
+        <text x="90" y="619" font-family="Consolas, monospace" font-size="10" font-weight="bold" fill="#0f172a">Pin 11 (Gray)</text>
+        <text x="90" y="630" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#92400e">5V Ref In</text>
+
+        <circle cx="215" cy="655" r="4" fill="#38bdf8"/>
+        <text x="90" y="659" font-family="Consolas, monospace" font-size="10" font-weight="bold" fill="#0f172a">Pin 12 (Lt-Blu)</text>
+        <text x="90" y="670" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#92400e">Ladder Signal</text>
+
+        <text x="90" y="690" font-family="Consolas, monospace" font-size="9" fill="#64748b">Pins 3,7,9,10 → Lamps</text>
+        <text x="90" y="702" font-family="Consolas, monospace" font-size="8.5" fill="#64748b">(Driven by ULN2003A)</text>
+    </g>
+    
+<line x1="215" y1="615" x2="250" y2="615" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="255" y="619" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#c2410c">+5V RAIL</text>
+<line x1="215" y1="655" x2="310" y2="655" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="250" y="647" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#0f172a">N_SW</text>
+<circle cx="310" cy="655" r="3.5" fill="#0f172a"/>
+<use href="#resistor-v" x="310" y="695"/>
+<text x="325" y="691" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="start">R3</text>
+<text x="325" y="705" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="start">1k (1%)</text>
+<text x="325" y="717" font-family="Consolas, monospace" font-size="9" fill="#64748b">Divider Bottom</text>
+<line x1="310" y1="720" x2="310" y2="740" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#agnd" x="310" y="740"/>
+<line x1="310" y1="655" x2="385" y2="655" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#resistor-h" x="410" y="655"/>
+<text x="410" y="641" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">R4</text>
+<text x="410" y="655" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle">1k Series</text>
+<line x1="435" y1="655" x2="740" y2="655" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="520" cy="655" r="3.5" fill="#0f172a"/>
+<use href="#cap-v" x="520" y="695"/>
+<text x="535" y="691" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="start">C10</text>
+<text x="535" y="705" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="start">100nF (S&amp;H)</text>
+<line x1="520" y1="715" x2="520" y2="740" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#agnd" x="520" y="740"/>
+<circle cx="610" cy="655" r="3.5" fill="#0f172a"/>
+<use href="#bat54s" x="640" y="655"/>
+<line x1="610" y1="655" x2="616" y2="655" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="640" y="613" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">D2: BAT54S</text>
+<text x="640" y="627" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle"></text>
+<line x1="640" y1="625" x2="640" y2="605" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="645" y="610" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ea580c">+5V</text>
+<line x1="640" y1="685" x2="640" y2="720" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#agnd" x="640" y="720"/>
+<line x1="740" y1="655" x2="740" y2="450" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="740" y1="450" x2="795" y2="450" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="790" y="442" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="end">A0 (SWITCH)</text>
+
+    <g id="J3-connector">
+        <rect x="80" y="870" width="150" height="135" rx="5" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+        <text x="155" y="890" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="bold" fill="#92400e" text-anchor="middle">J3: ENCODER</text>
+        <text x="155" y="904" font-family="Consolas, monospace" font-size="9" fill="#78350f" text-anchor="middle">NP263HD Sensor</text>
+        
+        <circle cx="215" cy="925" r="4" fill="#22c55e"/>
+        <text x="90" y="929" font-family="Consolas, monospace" font-size="10" font-weight="bold" fill="#0f172a">Pin A (Green)</text>
+        <text x="90" y="940" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#92400e">Pot Ref (+5V)</text>
+
+        <circle cx="215" cy="955" r="4" fill="#eab308"/>
+        <text x="90" y="959" font-family="Consolas, monospace" font-size="10" font-weight="bold" fill="#0f172a">Pin B (Yellow)</text>
+        <text x="90" y="970" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#92400e">Wiper Output</text>
+
+        <circle cx="215" cy="985" r="4" fill="#f97316"/>
+        <text x="90" y="989" font-family="Consolas, monospace" font-size="10" font-weight="bold" fill="#0f172a">Pin C (Orange)</text>
+        <text x="90" y="1000" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#92400e">Sensor Ground</text>
+    </g>
+    
+<line x1="220" y1="925" x2="245" y2="925" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="215" y="919" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ea580c" text-anchor="end">+5V</text>
+<use href="#resistor-h" x="270" y="925"/>
+<text x="270" y="911" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">R5</text>
+<text x="270" y="925" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle">100Ω</text>
+<line x1="295" y1="925" x2="215" y2="925" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="215" y1="985" x2="250" y2="985" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#agnd" x="250" y="985"/>
+<circle cx="200" cy="925" r="3.5" fill="#ea580c"/>
+<use href="#cap-v" x="200" y="955"/>
+<text x="185" y="955" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="end">C11</text>
+<text x="185" y="969" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="end">100nF</text>
+<circle cx="200" cy="985" r="3.5" fill="#16a34a"/>
+<line x1="215" y1="955" x2="330" y2="955" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="270" y="947" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#0f172a">N_ENC</text>
+<circle cx="330" cy="955" r="3.5" fill="#0f172a"/>
+<use href="#resistor-v" x="330" y="990"/>
+<text x="345" y="987" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="start">R6</text>
+<text x="345" y="1001" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="start">100k</text>
+<text x="345" y="1013" font-family="Consolas, monospace" font-size="8.5" fill="#64748b">Open Detect</text>
+<line x1="330" y1="1015" x2="330" y2="1035" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#agnd" x="330" y="1035"/>
+<line x1="330" y1="955" x2="395" y2="955" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#resistor-h" x="420" y="955"/>
+<text x="420" y="941" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">R7</text>
+<text x="420" y="955" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle">1k</text>
+<line x1="445" y1="955" x2="760" y2="955" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="520" cy="955" r="3.5" fill="#0f172a"/>
+<use href="#cap-v" x="520" y="990"/>
+<text x="535" y="987" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="start">C12</text>
+<text x="535" y="1001" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="start">100nF</text>
+<line x1="520" y1="1010" x2="520" y2="1035" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#agnd" x="520" y="1035"/>
+<circle cx="610" cy="955" r="3.5" fill="#0f172a"/>
+<use href="#bat54s" x="640" y="955"/>
+<line x1="610" y1="955" x2="616" y2="955" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="640" y="913" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">D3: BAT54S</text>
+<text x="640" y="927" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle"></text>
+<line x1="640" y1="925" x2="640" y2="905" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="645" y="910" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ea580c">+5V</text>
+<line x1="640" y1="985" x2="640" y2="1020" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#agnd" x="640" y="1020"/>
+<line x1="760" y1="955" x2="760" y2="530" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="760" y1="530" x2="795" y2="530" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="790" y="522" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="end">A1 (ENC)</text>
+
+    <g id="J4-connector">
+        <rect x="80" y="1200" width="150" height="90" rx="5" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+        <text x="155" y="1220" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="bold" fill="#92400e" text-anchor="middle">J4: NEUTRAL-SAFETY</text>
+        <text x="155" y="1234" font-family="Consolas, monospace" font-size="9" fill="#78350f" text-anchor="middle">GS3000 P/N Relay</text>
+        
+        <circle cx="120" cy="1260" r="3" fill="#0f172a"/>
+        <circle cx="190" cy="1260" r="3" fill="#0f172a"/>
+        <line x1="120" y1="1260" x2="180" y2="1250" stroke="#0f172a" stroke-width="2" fill="none"/>
+        <text x="155" y="1280" font-family="Consolas, monospace" font-size="9" fill="#64748b" text-anchor="middle">Closed in Park/Neutral</text>
+    </g>
+    
+<line x1="120" y1="1260" x2="100" y2="1260" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="100" y1="1260" x2="100" y2="1295" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#agnd" x="100" y="1295"/>
+<line x1="190" y1="1260" x2="310" y2="1260" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="255" y="1252" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#0f172a">N_NS</text>
+<circle cx="310" cy="1260" r="3.5" fill="#0f172a"/>
+<use href="#resistor-v" x="310" y="1220"/>
+<text x="325" y="1216" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="start">R8</text>
+<text x="325" y="1230" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="start">2.2k Wetting</text>
+<line x1="310" y1="1195" x2="310" y2="1175" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="310" y="1168" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ea580c" text-anchor="middle">+5V</text>
+<circle cx="380" cy="1260" r="3.5" fill="#0f172a"/>
+<use href="#cap-v" x="380" y="1290"/>
+<text x="395" y="1286" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="start">C13</text>
+<text x="395" y="1300" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="start">100nF</text>
+<line x1="380" y1="1310" x2="380" y2="1330" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#agnd" x="380" y="1330"/>
+<line x1="380" y1="1260" x2="435" y2="1260" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#resistor-h" x="460" y="1260"/>
+<text x="460" y="1246" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">R9</text>
+<text x="460" y="1260" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle">1k</text>
+<line x1="485" y1="1260" x2="650" y2="1260" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="550" cy="1260" r="3.5" fill="#0f172a"/>
+<use href="#bat54s" x="580" y="1260"/>
+<line x1="550" y1="1260" x2="556" y2="1260" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="580" y="1218" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">D4: BAT54S</text>
+<text x="580" y="1232" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle"></text>
+<line x1="580" y1="1230" x2="580" y2="1210" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="585" y="1215" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ea580c">+5V</text>
+<line x1="580" y1="1290" x2="580" y2="1315" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#agnd" x="580" y="1315"/>
+<polygon points="650,1252 720,1252 735,1260 720,1268 650,1268" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+<text x="685" y="1263.5" font-family="Consolas, monospace" font-size="9" font-weight="bold" fill="#78350f" text-anchor="middle">D2_NS</text>
+<line x1="1265" y1="190" x2="1300" y2="190" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1300,182 1370,182 1385,190 1370,198 1300,198" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+<text x="1335" y="193.5" font-family="Consolas, monospace" font-size="9" font-weight="bold" fill="#78350f" text-anchor="middle">D2_NS</text>
+
+    <g id="U5-ACS712">
+        <rect x="1400" y="95" width="200" height="110" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+        <text x="1500" y="117" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">U5: CURRENT SENSE</text>
+        <text x="1500" y="131" font-family="Consolas, monospace" font-size="10" fill="#64748b" text-anchor="middle">ACS712-05B / ACS723</text>
+        <text x="1500" y="145" font-family="Consolas, monospace" font-size="9" fill="#dc2626" text-anchor="middle">[PROVISIONAL]</text>
+        <text x="1410" y="170" font-family="Consolas, monospace" font-size="10" font-weight="bold" fill="#b91c1c">IP+ (VBAT)</text>
+        <text x="1410" y="190" font-family="Consolas, monospace" font-size="10" font-weight="bold" fill="#b91c1c">IP- (MOTOR)</text>
+        <text x="1590" y="170" font-family="Consolas, monospace" font-size="10" font-weight="bold" fill="#0284c7" text-anchor="end">VIOUT</text>
+        <text x="1590" y="190" font-family="Consolas, monospace" font-size="9" fill="#64748b" text-anchor="end">VCC/GND</text>
+    </g>
+    
+<line x1="1400" y1="40" x2="1380" y2="40" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1380" y1="40" x2="1380" y2="165" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1380" y1="165" x2="1400" y2="165" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1400" y1="185" x2="1365" y2="185" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1365" y1="185" x2="1365" y2="350" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1360" y="240" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#b91c1c" text-anchor="end">VBAT_MOTOR</text>
+<line x1="1600" y1="165" x2="1635" y2="165" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#resistor-h" x="1660" y="165"/>
+<text x="1660" y="151" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">R10</text>
+<text x="1660" y="165" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle">1k</text>
+<line x1="1685" y1="165" x2="1780" y2="165" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1730" cy="165" r="3.5" fill="#0f172a"/>
+<use href="#cap-v" x="1730" y="200"/>
+<text x="1745" y="198" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="start">C17</text>
+<text x="1745" y="212" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="start">100nF</text>
+<line x1="1730" y1="220" x2="1730" y2="240" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#agnd" x="1730" y="240"/>
+<polygon points="1780,157 1860,157 1875,165 1860,173 1780,173" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+<text x="1820" y="168.5" font-family="Consolas, monospace" font-size="9" font-weight="bold" fill="#0369a1" text-anchor="middle">A2_ISENSE</text>
+
+    <rect x="1380" y="240" width="125" height="150" rx="6" fill="#f0f7ff" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="1442" y="260" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e40af" text-anchor="middle">U3 CONTROL</text>
+    <text x="1442" y="273" font-family="Consolas, monospace" font-size="9" fill="#3b82f6" text-anchor="middle">Opto-Isolated</text>
+    <text x="1390" y="295" font-family="Consolas, monospace" font-size="10" fill="#0f172a">VCC (+5V)</text>
+    <text x="1390" y="315" font-family="Consolas, monospace" font-size="10" fill="#0f172a">GND (AGND)</text>
+    <text x="1390" y="345" font-family="Consolas, monospace" font-size="10" font-weight="bold" fill="#b91c1c">IN1 (D3)</text>
+    <text x="1390" y="370" font-family="Consolas, monospace" font-size="10" font-weight="bold" fill="#b91c1c">IN2 (D4)</text>
+    
+<line x1="1265" y1="250" x2="1350" y2="250" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1350" y1="250" x2="1350" y2="340" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1350" y1="340" x2="1380" y2="340" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1265" y1="300" x2="1330" y2="300" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1330" y1="300" x2="1330" y2="365" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1330" y1="365" x2="1380" y2="365" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#cap-pol-v" x="1390" y="210"/>
+<text x="1405" y="205" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="start">C_bulk</text>
+<text x="1405" y="219" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="start">100µF</text>
+<line x1="1390" y1="188" x2="1390" y2="175" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1390" y="170" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ea580c" text-anchor="middle">+5V</text>
+<line x1="1390" y1="232" x2="1390" y2="238" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#agnd" x="1390" y="238"/>
+<use href="#relay-spdt-clean" x="1600" y="310"/>
+<text x="1600" y="254" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">RELAY 1 (DIR A)</text>
+<text x="1600" y="268" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle"></text>
+<text x="1600" y="372" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle">SPDT ≥5A</text>
+<use href="#relay-spdt-clean" x="1600" y="480"/>
+<text x="1600" y="424" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">RELAY 2 (DIR B)</text>
+<text x="1600" y="438" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle"></text>
+<text x="1600" y="542" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle">SPDT ≥5A</text>
+<line x1="1365" y1="340" x2="1555" y2="340" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1365" cy="340" r="3.5" fill="#dc2626"/>
+<line x1="1365" y1="340" x2="1365" y2="510" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1365" y1="510" x2="1555" y2="510" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1555" y1="305" x2="1530" y2="305" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1555" y1="475" x2="1530" y2="475" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1530" y1="305" x2="1530" y2="545" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1530" cy="305" r="3.5" fill="#334155"/>
+<circle cx="1530" cy="475" r="3.5" fill="#334155"/>
+<use href="#pgnd" x="1530" y="545"/>
+<text x="1540" y="400" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#1e293b">PGND (BRAKE RETURN)</text>
+<line x1="1645" y1="322" x2="1730" y2="322" fill="none" stroke="#7c2d12" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#ferrite-h" x="1750" y="322"/>
+<text x="1750" y="308" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">FB4</text>
+<text x="1750" y="322" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle"></text>
+<line x1="1770" y1="322" x2="2150" y2="322" fill="none" stroke="#7c2d12" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1645" y1="492" x2="1730" y2="492" fill="none" stroke="#7c2d12" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#ferrite-h" x="1750" y="492"/>
+<text x="1750" y="478" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">FB5</text>
+<text x="1750" y="492" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle"></text>
+<line x1="1770" y1="492" x2="2150" y2="492" fill="none" stroke="#7c2d12" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1860" cy="322" r="3.5" fill="#0f172a"/>
+<circle cx="1860" cy="492" r="3.5" fill="#0f172a"/>
+<line x1="1860" y1="322" x2="1860" y2="387" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#cap-v" x="1860" y="407"/>
+<text x="1875" y="402" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="start">C14</text>
+<text x="1875" y="416" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="start">100nF Film</text>
+<line x1="1860" y1="427" x2="1860" y2="492" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1950" cy="322" r="3.5" fill="#0f172a"/>
+<circle cx="1950" cy="492" r="3.5" fill="#0f172a"/>
+<line x1="1950" y1="322" x2="1950" y2="387" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#tvs-bi-v" x="1950" y="407"/>
+<text x="1965" y="402" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="start">TVS2</text>
+<text x="1965" y="416" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="start">SMBJ18CA</text>
+<line x1="1950" y1="432" x2="1950" y2="492" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="2040" cy="322" r="3.5" fill="#0f172a"/>
+<use href="#cap-v" x="2040" y="362"/>
+<text x="2055" y="358" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="start">C15</text>
+<text x="2055" y="372" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="start">100nF</text>
+<line x1="2040" y1="382" x2="2040" y2="397" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#case-gnd" x="2040" y="397"/>
+<circle cx="2040" cy="492" r="3.5" fill="#0f172a"/>
+<use href="#cap-v" x="2040" y="532"/>
+<text x="2055" y="528" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="start">C16</text>
+<text x="2055" y="542" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569" text-anchor="start">100nF</text>
+<line x1="2040" y1="552" x2="2040" y2="567" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#case-gnd" x="2040" y="567"/>
+
+    <g id="J5-connector">
+        <rect x="2150" y="270" width="165" height="270" rx="5" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+        <text x="2232" y="294" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="bold" fill="#92400e" text-anchor="middle">J5: MOTOR HARNESS</text>
+        <text x="2232" y="308" font-family="Consolas, monospace" font-size="9" fill="#78350f" text-anchor="middle">NP263HD Shift Motor</text>
+        
+        <circle cx="2165" cy="322" r="4" fill="#dc2626"/>
+        <text x="2178" y="326" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">Term D: Red</text>
+        <text x="2178" y="338" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#92400e">Motor Lead A</text>
+
+        <circle cx="2165" cy="492" r="4" fill="#1e293b"/>
+        <text x="2178" y="496" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">Term E: Black</text>
+        <text x="2178" y="508" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#92400e">Motor Lead B</text>
+
+        <line x1="2180" y1="520" x2="2285" y2="520" stroke="#475569" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
+        <text x="2232" y="512" font-family="Consolas, monospace" font-size="9" fill="#475569" text-anchor="middle">Motor Frame / Case</text>
+        
+        <rect x="2160" y="350" width="145" height="115" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+        <text x="2232" y="366" font-family="Consolas, monospace" font-size="9.5" font-weight="bold" fill="#0f172a" text-anchor="middle">TRUTH TABLE</text>
+        <line x1="2165" y1="372" x2="2300" y2="372" stroke="#cbd5e1" stroke-width="1" fill="none"/>
+        <text x="2165" y="388" font-family="Consolas, monospace" font-size="8.5" fill="#334155">IN1=H, IN2=H : BRAKE</text>
+        <text x="2165" y="405" font-family="Consolas, monospace" font-size="8.5" fill="#334155">IN1=L, IN2=H : DIR A</text>
+        <text x="2165" y="422" font-family="Consolas, monospace" font-size="8.5" fill="#334155">IN1=H, IN2=L : DIR B</text>
+        <text x="2165" y="439" font-family="Consolas, monospace" font-size="8.5" fill="#334155">IN1=L, IN2=L : BRAKE</text>
+        <text x="2165" y="456" font-family="Consolas, monospace" font-size="7.5" fill="#64748b">*Active-Low Opto Inputs</text>
+    </g>
+    
+
+    <g id="U4-ULN2003A">
+        <rect x="1560" y="780" width="240" height="220" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+        <text x="1680.0" y="804" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">U4: ULN2003A</text>
+        <text x="1680.0" y="818" font-family="Consolas, monospace" font-size="10" fill="#64748b" text-anchor="middle">7x Darlington Array (Low-Side)</text>
+        <text x="1680.0" y="832" font-family="Consolas, monospace" font-size="9" fill="#dc2626" text-anchor="middle">[PROVISIONAL]</text>
+
+        <text x="1572" y="864" font-family="Consolas, monospace" font-size="11" fill="#1e293b">IN1 (Pin 1) ── 4LO</text>
+        <text x="1572" y="894" font-family="Consolas, monospace" font-size="11" fill="#1e293b">IN2 (Pin 2) ── N</text>
+        <text x="1572" y="924" font-family="Consolas, monospace" font-size="11" fill="#1e293b">IN3 (Pin 3) ── 2HI</text>
+        <text x="1572" y="954" font-family="Consolas, monospace" font-size="11" fill="#1e293b">IN4 (Pin 4) ── 4HI</text>
+        <text x="1572" y="984" font-family="Consolas, monospace" font-size="11" fill="#1e293b">GND (Pin 8)</text>
+
+        <text x="1788" y="864" font-family="Consolas, monospace" font-size="11" fill="#1e293b" text-anchor="end">OUT1 (Pin 16)</text>
+        <text x="1788" y="894" font-family="Consolas, monospace" font-size="11" fill="#1e293b" text-anchor="end">OUT2 (Pin 15)</text>
+        <text x="1788" y="924" font-family="Consolas, monospace" font-size="11" fill="#1e293b" text-anchor="end">OUT3 (Pin 14)</text>
+        <text x="1788" y="954" font-family="Consolas, monospace" font-size="11" fill="#1e293b" text-anchor="end">OUT4 (Pin 13)</text>
+        <text x="1788" y="984" font-family="Consolas, monospace" font-size="11" fill="#1e293b" text-anchor="end">COM (Pin 9)</text>
+    </g>
+    
+<line x1="1265" y1="370" x2="1285" y2="370" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1285,363 1355,363 1367,370 1355,377 1285,377" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="1322" y="373.5" font-family="Consolas, monospace" font-size="8.5" font-weight="bold" fill="#1e293b" text-anchor="middle">IND_4LO</text>
+<line x1="1515" y1="860" x2="1560" y2="860" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1433,853 1503,853 1515,860 1503,867 1433,867" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="1470" y="863.5" font-family="Consolas, monospace" font-size="8.5" font-weight="bold" fill="#1e293b" text-anchor="middle">IND_4LO</text>
+<line x1="1265" y1="410" x2="1285" y2="410" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1285,403 1355,403 1367,410 1355,417 1285,417" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="1322" y="413.5" font-family="Consolas, monospace" font-size="8.5" font-weight="bold" fill="#1e293b" text-anchor="middle">IND_N</text>
+<line x1="1515" y1="890" x2="1560" y2="890" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1433,883 1503,883 1515,890 1503,897 1433,897" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="1470" y="893.5" font-family="Consolas, monospace" font-size="8.5" font-weight="bold" fill="#1e293b" text-anchor="middle">IND_N</text>
+<line x1="1265" y1="450" x2="1285" y2="450" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1285,443 1355,443 1367,450 1355,457 1285,457" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="1322" y="453.5" font-family="Consolas, monospace" font-size="8.5" font-weight="bold" fill="#1e293b" text-anchor="middle">IND_2HI</text>
+<line x1="1515" y1="920" x2="1560" y2="920" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1433,913 1503,913 1515,920 1503,927 1433,927" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="1470" y="923.5" font-family="Consolas, monospace" font-size="8.5" font-weight="bold" fill="#1e293b" text-anchor="middle">IND_2HI</text>
+<line x1="1265" y1="490" x2="1285" y2="490" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1285,483 1355,483 1367,490 1355,497 1285,497" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="1322" y="493.5" font-family="Consolas, monospace" font-size="8.5" font-weight="bold" fill="#1e293b" text-anchor="middle">IND_4HI</text>
+<line x1="1515" y1="950" x2="1560" y2="950" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1433,943 1503,943 1515,950 1503,957 1433,957" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="1470" y="953.5" font-family="Consolas, monospace" font-size="8.5" font-weight="bold" fill="#1e293b" text-anchor="middle">IND_4HI</text>
+<line x1="1560" y1="980" x2="1535" y2="980" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#agnd" x="1535" y="980"/>
+<line x1="1800" y1="980" x2="1835" y2="980" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1840" y="984" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#0f172a">LAMP SUPPLY (+12V or +5V)</text>
+<line x1="1800" y1="860" x2="1845" y2="860" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1845" cy="860" r="3" fill="#0f172a"/>
+<text x="1855" y="864" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#92400e">→ J2 Switch Pin 7 (4LO Lamp)</text>
+<line x1="1800" y1="890" x2="1845" y2="890" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1845" cy="890" r="3" fill="#0f172a"/>
+<text x="1855" y="894" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#92400e">→ J2 Switch Pin 3 (Neut Lamp)</text>
+<line x1="1800" y1="920" x2="1845" y2="920" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1845" cy="920" r="3" fill="#0f172a"/>
+<text x="1855" y="924" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#92400e">→ J2 Switch Pin 10 (2HI Lamp)</text>
+<line x1="1800" y1="950" x2="1845" y2="950" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1845" cy="950" r="3" fill="#0f172a"/>
+<text x="1855" y="954" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#92400e">→ J2 Switch Pin 9 (4HI Lamp)</text>
+
+    <g id="bom-table">
+        <text x="70" y="1405" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">BILL OF MATERIALS (BOM) SUMMARY</text>
+        <line x1="70" y1="1411" x2="970" y2="1411" stroke="#1e293b" stroke-width="1.2" fill="none"/>
+        
+        <!-- Column 1 -->
+        <text x="70" y="1427" font-family="Consolas, monospace" font-size="10.5" fill="#334155"><tspan font-weight="bold">U1:</tspan> Arduino Nano (ATmega328, 5V, 16MHz)</text>
+        <text x="70" y="1443" font-family="Consolas, monospace" font-size="10.5" fill="#334155"><tspan font-weight="bold">U2:</tspan> LM2596 Step-Down Buck Converter Module</text>
+        <text x="70" y="1459" font-family="Consolas, monospace" font-size="10.5" fill="#334155"><tspan font-weight="bold">U3:</tspan> 2-Relay Module (5V opto, SPDT ≥5A)</text>
+        <text x="70" y="1475" font-family="Consolas, monospace" font-size="10.5" fill="#334155"><tspan font-weight="bold">U4:</tspan> ULN2003A Darlington Driver (provisional)</text>
+        <text x="70" y="1491" font-family="Consolas, monospace" font-size="10.5" fill="#334155"><tspan font-weight="bold">U5:</tspan> ACS712-05B / ACS723 Hall Sensor (opt)</text>
+        <text x="70" y="1507" font-family="Consolas, monospace" font-size="10.5" fill="#334155"><tspan font-weight="bold">Q1:</tspan> P-FET (Vds ≥ 40V, Id ≥ 5A, low Rds_on)</text>
+        <text x="70" y="1523" font-family="Consolas, monospace" font-size="10.5" fill="#334155"><tspan font-weight="bold">TVS1:</tspan> SMCJ26A Unidirectional (~24V standoff)</text>
+        <text x="70" y="1539" font-family="Consolas, monospace" font-size="10.5" fill="#334155"><tspan font-weight="bold">TVS2:</tspan> SMBJ18CA Bidirectional TVS (Motor)</text>
+
+        <!-- Column 2 -->
+        <text x="390" y="1427" font-family="Consolas, monospace" font-size="10.5" fill="#334155"><tspan font-weight="bold">D1:</tspan> 15V Zener Diode (Q1 Gate Clamp)</text>
+        <text x="390" y="1443" font-family="Consolas, monospace" font-size="10.5" fill="#334155"><tspan font-weight="bold">D2–D4:</tspan> BAT54S Dual Schottky Diode Pair (SOT-23)</text>
+        <text x="390" y="1459" font-family="Consolas, monospace" font-size="10.5" fill="#334155"><tspan font-weight="bold">FB1–FB5:</tspan> Ferrite Beads (EMI suppression)</text>
+        <text x="390" y="1475" font-family="Consolas, monospace" font-size="10.5" fill="#334155"><tspan font-weight="bold">C1, C4, C_bulk:</tspan> 100µF Electrolytic Caps</text>
+        <text x="390" y="1491" font-family="Consolas, monospace" font-size="10.5" fill="#334155"><tspan font-weight="bold">C3, C6:</tspan> 10µF Filter Capacitors</text>
+        <text x="390" y="1507" font-family="Consolas, monospace" font-size="10.5" fill="#334155"><tspan font-weight="bold">C14:</tspan> 100nF Film / X7R Motor Differential</text>
+        <text x="390" y="1523" font-family="Consolas, monospace" font-size="10.5" fill="#334155"><tspan font-weight="bold">C15, C16:</tspan> 100nF Case EMI Bypass</text>
+        <text x="390" y="1539" font-family="Consolas, monospace" font-size="10.5" fill="#334155"><tspan font-weight="bold">C2,5,7,8,10,11,12,13,17:</tspan> 100nF Ceramic Decoupling</text>
+
+        <!-- Column 3 -->
+        <text x="740" y="1427" font-family="Consolas, monospace" font-size="10.5" fill="#334155"><tspan font-weight="bold">R1, R6:</tspan> 100kΩ 5% 1/4W (Bleed / Open-Detect)</text>
+        <text x="740" y="1443" font-family="Consolas, monospace" font-size="10.5" fill="#334155"><tspan font-weight="bold">R2:</tspan> 10kΩ 5% (Reset Pull-up)</text>
+        <text x="740" y="1459" font-family="Consolas, monospace" font-size="10.5" fill="#334155"><tspan font-weight="bold">R3:</tspan> 1kΩ 1% Precision (Switch Divider Bottom)</text>
+        <text x="740" y="1475" font-family="Consolas, monospace" font-size="10.5" fill="#334155"><tspan font-weight="bold">R4, R7, R9, R10:</tspan> 1kΩ 5% Series Protection</text>
+        <text x="740" y="1491" font-family="Consolas, monospace" font-size="10.5" fill="#334155"><tspan font-weight="bold">R5:</tspan> 100Ω 5% (Encoder 5V Reference)</text>
+        <text x="740" y="1507" font-family="Consolas, monospace" font-size="10.5" fill="#334155"><tspan font-weight="bold">R8:</tspan> 2.2kΩ 5% (Neutral-Safety Wetting ~2.3mA)</text>
+        <text x="740" y="1523" font-family="Consolas, monospace" font-size="10.5" fill="#334155"><tspan font-weight="bold">FUSE:</tspan> 5A In-Line Automotive Fuse at Harness</text>
+        <text x="740" y="1539" font-family="Consolas, monospace" font-size="10.5" fill="#334155"><tspan font-weight="bold">J1–J5:</tspan> Automotive / Weather-Pack Connectors</text>
+    </g>
+    
+
+    <g id="circuit-notes">
+        <text x="1050" y="1405" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">CRITICAL SYSTEM &amp; LAYOUT GUIDELINES</text>
+        <line x1="1050" y1="1411" x2="1790" y2="1411" stroke="#1e293b" stroke-width="1.2" fill="none"/>
+        
+        <text x="1050" y="1427" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#334155"><tspan font-weight="bold" fill="#15803d">1. STAR GROUND:</tspan> AGND (analog/MCU/sensors) and PGND (motor/relays/TVS) meet at <tspan font-weight="bold">ONE</tspan> star point at U2 regulator ground.</text>
+        <text x="1050" y="1443" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#334155"><tspan font-weight="bold" fill="#0284c7">2. RATIOMETRIC ADC:</tspan> Analog inputs (A0 switch, A1 encoder) use default AVcc = 5V reference. Sensor reference shares the 5V rail.</text>
+        <text x="1050" y="1459" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#334155"><tspan font-weight="bold" fill="#ea580c">3. FAIL-SAFE IDLE:</tspan> D3 &amp; D4 default HIGH at MCU boot. Both relays de-energized connects motor leads D &amp; E to PGND for dynamic brake.</text>
+        <text x="1050" y="1475" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#334155"><tspan font-weight="bold" fill="#b91c1c">4. HARNESS CLAMPING:</tspan> Dual Schottky BAT54S diodes clamp ADC/GPIO pins between AGND-0.3V and +5V+0.3V against harness shorts.</text>
+        <text x="1050" y="1491" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#334155"><tspan font-weight="bold">5. SENSOR HARNESS:</tspan> Route encoder Pin C (Orange) directly back to AGND on PCB. Do not bond to chassis ground at the motor case.</text>
+        <text x="1050" y="1507" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#334155"><tspan font-weight="bold">6. LOAD-DUMP PROTECTION:</tspan> TVS1 SMCJ26A provides automotive load-dump suppression above 14.4V charging voltage (24V standoff).</text>
+        <text x="1050" y="1523" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#334155"><tspan font-weight="bold">7. MOTOR DYNAMIC DISSIPATION:</tspan> Relay NC contacts return inductive flyback into PGND during de-energization.</text>
+    </g>
+    
+</svg>

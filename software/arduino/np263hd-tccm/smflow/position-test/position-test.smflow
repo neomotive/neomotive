@@ -1,0 +1,201 @@
+{
+  "formatVersion": 7,
+  "name": "untitled",
+  "target": "atmega328-nano",
+  "targets": [
+    "atmega328-nano",
+    "simulator"
+  ],
+  "tasks": [
+    {
+      "name": "main",
+      "periodMs": 100
+    }
+  ],
+  "nodes": [
+    {
+      "id": "enc",
+      "type": "analog-input",
+      "name": "EncoderPos"
+    },
+    {
+      "id": "map",
+      "type": "range-map",
+      "properties": {
+        "breakpoints": "0.6,1.44,2.25,3.09,4.2",
+        "values": "0,4,5,2,3,0"
+      }
+    },
+    {
+      "id": "settle",
+      "type": "debounce",
+      "properties": {
+        "stableMs": "200",
+        "type": "int32"
+      }
+    },
+    {
+      "id": "posW",
+      "type": "variable-write",
+      "name": "tcasePosition"
+    },
+    {
+      "id": "posR",
+      "type": "variable-read",
+      "name": "tcasePosition"
+    },
+    {
+      "id": "posTxt",
+      "type": "to-text",
+      "properties": {
+        "format": "{0.000}V, pos {}\\n",
+        "type": "int32",
+        "types": "float32,int32"
+      }
+    },
+    {
+      "id": "tick",
+      "type": "blink",
+      "inputs": {
+        "IN": "true"
+      }
+    },
+    {
+      "id": "txP",
+      "type": "serial-tx",
+      "name": "usb"
+    },
+    {
+      "id": "note",
+      "type": "comment",
+      "comment": "\u2502   Voltage   \u2502           Code           \u2502 \u003C 0.6 V     \u2502 0 (below travel / fault) \u2502\n\u2502 0.6\u20131.44 V  \u2502 4 (4LO)                  \u2502\n\u2502 1.44\u20132.25 V \u2502 5 (N)                    \u2502\n\u2502 2.25\u20133.09 V \u2502 2 (2HI)                  \u2502\n\u2502 3.09\u20134.2 V  \u2502 3 (4HI)                  \u2502\n\u2502 \u003E 4.2 V     \u2502 0 (above travel / fault)"
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "enc",
+        "port": "value"
+      },
+      "to": {
+        "node": "map",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "map",
+        "port": "value"
+      },
+      "to": {
+        "node": "settle",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "settle",
+        "port": "out"
+      },
+      "to": {
+        "node": "posW",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "posTxt",
+        "port": "text"
+      },
+      "to": {
+        "node": "txP",
+        "port": "data"
+      }
+    },
+    {
+      "from": {
+        "node": "tick",
+        "port": "Q"
+      },
+      "to": {
+        "node": "txP",
+        "port": "send"
+      }
+    },
+    {
+      "from": {
+        "node": "enc",
+        "port": "value"
+      },
+      "to": {
+        "node": "posTxt",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "posR",
+        "port": "value"
+      },
+      "to": {
+        "node": "posTxt",
+        "port": "value2"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "name": "tcasePosition",
+      "type": "int32",
+      "initial": "0"
+    }
+  ],
+  "hardware": [
+    {
+      "logical": "EncoderPos",
+      "direction": "input",
+      "type": "float32"
+    }
+  ],
+  "ui": {
+    "nodes": {
+      "enc": {
+        "x": 100,
+        "y": 100
+      },
+      "map": {
+        "x": 412.664,
+        "y": 236.78400000000002
+      },
+      "note": {
+        "x": 94.4560000000001,
+        "y": 219.06399999999996,
+        "commentExpanded": true
+      },
+      "posR": {
+        "x": 39.01599999999999,
+        "y": 491.288
+      },
+      "posTxt": {
+        "x": 326.0086032876963,
+        "y": 438.9765159848483
+      },
+      "posW": {
+        "x": 945.0639999999997,
+        "y": 345.79200000000003
+      },
+      "settle": {
+        "x": 680.7999999999997,
+        "y": 321.29599999999994
+      },
+      "tick": {
+        "x": 26.432000000000045,
+        "y": 644.1519999999999
+      },
+      "txP": {
+        "x": 634.7279722399999,
+        "y": 585.5386855999999
+      }
+    }
+  }
+}

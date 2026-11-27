@@ -1,0 +1,339 @@
+{
+  "formatVersion": 7,
+  "name": "untitled",
+  "target": "atmega328-nano",
+  "targets": [
+    "atmega328-nano",
+    "simulator"
+  ],
+  "tasks": [
+    {
+      "name": "main",
+      "periodMs": 100
+    }
+  ],
+  "nodes": [
+    {
+      "id": "enc",
+      "type": "analog-input",
+      "name": "EncoderPos"
+    },
+    {
+      "id": "map",
+      "type": "range-map",
+      "properties": {
+        "breakpoints": "0.6,1.44,2.25,3.09,4.2",
+        "values": "0,4,5,2,3,0"
+      }
+    },
+    {
+      "id": "settle",
+      "type": "debounce",
+      "properties": {
+        "stableMs": "200",
+        "type": "int32"
+      }
+    },
+    {
+      "id": "posW",
+      "type": "variable-write",
+      "name": "tcasePosition"
+    },
+    {
+      "id": "posR",
+      "type": "variable-read",
+      "name": "tcasePosition"
+    },
+    {
+      "id": "posTxt",
+      "type": "to-text",
+      "properties": {
+        "format": "{0.000}V, pos {}\\n",
+        "type": "int32",
+        "types": "float32,int32"
+      }
+    },
+    {
+      "id": "tick",
+      "type": "blink",
+      "inputs": {
+        "IN": "true"
+      }
+    },
+    {
+      "id": "txP",
+      "type": "serial-tx",
+      "name": "usb"
+    },
+    {
+      "id": "note",
+      "type": "comment",
+      "comment": "\u2502   Voltage   \u2502           Code           \u2502 \u003C 0.6 V     \u2502 0 (below travel / fault) \u2502\n\u2502 0.6\u20131.44 V  \u2502 4 (4LO)                  \u2502\n\u2502 1.44\u20132.25 V \u2502 5 (N)                    \u2502\n\u2502 2.25\u20133.09 V \u2502 2 (2HI)                  \u2502\n\u2502 3.09\u20134.2 V  \u2502 3 (4HI)                  \u2502\n\u2502 \u003E 4.2 V     \u2502 0 (above travel / fault)"
+    },
+    {
+      "id": "ledPos",
+      "type": "variable-read",
+      "name": "tcasePosition"
+    },
+    {
+      "id": "ledMap",
+      "type": "value-map",
+      "properties": {
+        "operator": "==",
+        "type": "int32",
+        "values": "4,5,2,3"
+      }
+    },
+    {
+      "id": "led4lo",
+      "type": "digital-output",
+      "name": "Ind4LO"
+    },
+    {
+      "id": "ledN",
+      "type": "digital-output",
+      "name": "IndN"
+    },
+    {
+      "id": "led2hi",
+      "type": "digital-output",
+      "name": "Ind2HI"
+    },
+    {
+      "id": "led4hi",
+      "type": "digital-output",
+      "name": "Ind4HI"
+    },
+    {
+      "id": "ledNote",
+      "type": "comment",
+      "comment": "Indicators follow the ACTUAL range (encoder), not the dash switch.\nD5 4LO, D6 N, D7 2HI, D8 4HI \u0393\u00C7\u00F6 HIGH = lit, through a low-side driver (ULN2003 / N-FET).\nNever wire D5\u0393\u00C7\u00F4D8 straight to switch pins 3/7/9/10: the LED rail (pin 4) is 12 V.\nCode 0 (fault / out of travel) lights nothing."
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "enc",
+        "port": "value"
+      },
+      "to": {
+        "node": "map",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "map",
+        "port": "value"
+      },
+      "to": {
+        "node": "settle",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "settle",
+        "port": "out"
+      },
+      "to": {
+        "node": "posW",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "posTxt",
+        "port": "text"
+      },
+      "to": {
+        "node": "txP",
+        "port": "data"
+      }
+    },
+    {
+      "from": {
+        "node": "tick",
+        "port": "Q"
+      },
+      "to": {
+        "node": "txP",
+        "port": "send"
+      }
+    },
+    {
+      "from": {
+        "node": "enc",
+        "port": "value"
+      },
+      "to": {
+        "node": "posTxt",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "posR",
+        "port": "value"
+      },
+      "to": {
+        "node": "posTxt",
+        "port": "value2"
+      }
+    },
+    {
+      "from": {
+        "node": "ledPos",
+        "port": "value"
+      },
+      "to": {
+        "node": "ledMap",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "ledMap",
+        "port": "out1"
+      },
+      "to": {
+        "node": "led4lo",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "ledMap",
+        "port": "out2"
+      },
+      "to": {
+        "node": "ledN",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "ledMap",
+        "port": "out3"
+      },
+      "to": {
+        "node": "led2hi",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "ledMap",
+        "port": "out4"
+      },
+      "to": {
+        "node": "led4hi",
+        "port": "value"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "name": "tcasePosition",
+      "type": "int32",
+      "initial": "0"
+    }
+  ],
+  "hardware": [
+    {
+      "logical": "EncoderPos",
+      "direction": "input",
+      "type": "float32"
+    },
+    {
+      "logical": "Ind4LO",
+      "direction": "output",
+      "type": "bool"
+    },
+    {
+      "logical": "IndN",
+      "direction": "output",
+      "type": "bool"
+    },
+    {
+      "logical": "Ind2HI",
+      "direction": "output",
+      "type": "bool"
+    },
+    {
+      "logical": "Ind4HI",
+      "direction": "output",
+      "type": "bool"
+    }
+  ],
+  "ui": {
+    "nodes": {
+      "enc": {
+        "x": 100,
+        "y": 100
+      },
+      "led2hi": {
+        "x": 1128.1100021086284,
+        "y": 765.1992789851373
+      },
+      "led4hi": {
+        "x": 1128.1100021086284,
+        "y": 865.1992789851373
+      },
+      "led4lo": {
+        "x": 1128.1100021086284,
+        "y": 565.1992789851373
+      },
+      "ledMap": {
+        "x": 441.200394245486,
+        "y": 765.1787912798009
+      },
+      "ledN": {
+        "x": 1128.1100021086284,
+        "y": 665.1992789851373
+      },
+      "ledNote": {
+        "x": 1128.1100021086284,
+        "y": 965.1992789851373,
+        "commentExpanded": true
+      },
+      "ledPos": {
+        "x": 28.18512369486234,
+        "y": 814.08166513621
+      },
+      "map": {
+        "x": 373.21017283950624,
+        "y": 111.84688065843636
+      },
+      "note": {
+        "x": 94.4560000000001,
+        "y": 219.06399999999996,
+        "commentExpanded": true
+      },
+      "posR": {
+        "x": 108.71776131687233,
+        "y": 346.6239670781895
+      },
+      "posTxt": {
+        "x": 439.1095744811119,
+        "y": 295.62761063505417
+      },
+      "posW": {
+        "x": 914.816065843621,
+        "y": 126.16569547325128
+      },
+      "settle": {
+        "x": 608.4679835390945,
+        "y": 113.50584362139926
+      },
+      "tick": {
+        "x": 109.28503703703697,
+        "y": 473.1854156378602
+      },
+      "txP": {
+        "x": 739.9381780013167,
+        "y": 326.4585539127572
+      }
+    }
+  }
+}

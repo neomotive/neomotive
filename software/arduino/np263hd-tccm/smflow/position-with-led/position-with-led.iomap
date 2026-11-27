@@ -1,0 +1,23 @@
+{
+  "formatVersion": 1,
+  "project": "untitled",
+  "bindings": {
+    "atmega328-nano": {
+      "EncoderPos": "A1",
+      "Ind2HI": "D3",
+      "Ind4HI": "D2",
+      "Ind4LO": "D5",
+      "IndN": "D4"
+    }
+  },
+  "serial": {
+    "atmega328-nano": {
+      "usb": {
+        "bus": "uart0",
+        "baud": 9600,
+        "txCapacity": 64,
+        "txBufferOctets": 64
+      }
+    }
+  }
+}

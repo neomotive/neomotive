@@ -1,0 +1,384 @@
+{
+  "formatVersion": 7,
+  "name": "untitled",
+  "target": "atmega328-nano",
+  "targets": [
+    "atmega328-nano"
+  ],
+  "tasks": [
+    {
+      "name": "main",
+      "periodMs": 10
+    }
+  ],
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "analog-input",
+      "name": "AnalogIn1"
+    },
+    {
+      "id": "n2",
+      "type": "serial-tx",
+      "name": "serial"
+    },
+    {
+      "id": "n4",
+      "type": "blink",
+      "inputs": {
+        "IN": "true"
+      }
+    },
+    {
+      "id": "dbGear",
+      "type": "debounce",
+      "properties": {
+        "stableMs": "80",
+        "type": "int32"
+      }
+    },
+    {
+      "id": "wGear2",
+      "type": "variable-write",
+      "name": "commandedGear"
+    },
+    {
+      "id": "gearText",
+      "type": "to-text",
+      "properties": {
+        "format": "{}\\n",
+        "type": "int32"
+      }
+    },
+    {
+      "id": "rmGear2",
+      "type": "range-map",
+      "properties": {
+        "breakpoints": "0.25,1,1.75,2.25,2.75,3.25",
+        "values": "2,1,4,2,5,3,2"
+      }
+    },
+    {
+      "id": "n3",
+      "type": "connector",
+      "name": "A",
+      "properties": {
+        "direction": "in",
+        "partner": "n5"
+      }
+    },
+    {
+      "id": "n5",
+      "type": "connector",
+      "name": "A",
+      "properties": {
+        "direction": "out",
+        "partner": "n3"
+      }
+    },
+    {
+      "id": "n6",
+      "type": "variable-read",
+      "name": "actualGear"
+    },
+    {
+      "id": "vmGear",
+      "type": "value-map",
+      "properties": {
+        "operator": "==",
+        "type": "int32",
+        "values": "2,3,4,5"
+      }
+    },
+    {
+      "id": "n8",
+      "type": "digital-output",
+      "name": "Output1",
+      "comment": "2H"
+    },
+    {
+      "id": "n9",
+      "type": "variable-read",
+      "name": "commandedGear"
+    },
+    {
+      "id": "n10",
+      "type": "variable-write",
+      "name": "actualGear"
+    },
+    {
+      "id": "n12",
+      "type": "digital-output",
+      "name": "Output2",
+      "comment": "4H"
+    },
+    {
+      "id": "n14",
+      "type": "digital-output",
+      "name": "Output3",
+      "comment": "4L"
+    },
+    {
+      "id": "n16",
+      "type": "digital-output",
+      "name": "Output4",
+      "comment": "N"
+    },
+    {
+      "id": "n17",
+      "type": "comment",
+      "name": "Gear Map",
+      "comment": "Between = 1\r\n2H = 2\r\n4H = 3\r\n4L = 4\r\nN = 5"
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "n4",
+        "port": "Q"
+      },
+      "to": {
+        "node": "n2",
+        "port": "send"
+      }
+    },
+    {
+      "from": {
+        "node": "dbGear",
+        "port": "out"
+      },
+      "to": {
+        "node": "wGear2",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "gearText",
+        "port": "text"
+      },
+      "to": {
+        "node": "n2",
+        "port": "data"
+      }
+    },
+    {
+      "from": {
+        "node": "n1",
+        "port": "value"
+      },
+      "to": {
+        "node": "rmGear2",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "rmGear2",
+        "port": "value"
+      },
+      "to": {
+        "node": "dbGear",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "n5",
+        "port": "out"
+      },
+      "to": {
+        "node": "gearText",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "n6",
+        "port": "value"
+      },
+      "to": {
+        "node": "vmGear",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "vmGear",
+        "port": "out1"
+      },
+      "to": {
+        "node": "n8",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "n9",
+        "port": "value"
+      },
+      "to": {
+        "node": "n10",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "vmGear",
+        "port": "out2"
+      },
+      "to": {
+        "node": "n12",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "vmGear",
+        "port": "out3"
+      },
+      "to": {
+        "node": "n14",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "n9",
+        "port": "value"
+      },
+      "to": {
+        "node": "n3",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "vmGear",
+        "port": "out4"
+      },
+      "to": {
+        "node": "n16",
+        "port": "value"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "name": "commandedGear",
+      "type": "int32",
+      "initial": "0"
+    },
+    {
+      "name": "actualGear",
+      "type": "int32",
+      "initial": "0"
+    }
+  ],
+  "hardware": [
+    {
+      "logical": "AnalogIn1",
+      "direction": "input",
+      "type": "float32"
+    },
+    {
+      "logical": "Output1",
+      "direction": "output",
+      "type": "bool"
+    },
+    {
+      "logical": "Output2",
+      "direction": "output",
+      "type": "bool"
+    },
+    {
+      "logical": "Output3",
+      "direction": "output",
+      "type": "bool"
+    },
+    {
+      "logical": "Output4",
+      "direction": "output",
+      "type": "bool"
+    }
+  ],
+  "ui": {
+    "nodes": {
+      "dbGear": {
+        "x": 3226.661521179897,
+        "y": 315.6633228093582
+      },
+      "gearText": {
+        "x": 4124.885034739896,
+        "y": 338.0828326036337
+      },
+      "n1": {
+        "x": 2690.2425187319395,
+        "y": 321.3485888126088
+      },
+      "n10": {
+        "x": 4222.754177024179,
+        "y": 928.4280838868658
+      },
+      "n12": {
+        "x": 3283.800019959635,
+        "y": 709.5664187527658
+      },
+      "n14": {
+        "x": 3287.491809763684,
+        "y": 835.6410405610266
+      },
+      "n16": {
+        "x": 3286.11075486085,
+        "y": 951.0128382112301
+      },
+      "n17": {
+        "x": 2795.7661005723503,
+        "y": 460.50659249318284,
+        "commentExpanded": true,
+        "width": 183.70121557852372,
+        "height": 197.3352517771815
+      },
+      "n2": {
+        "x": 4410.446753056034,
+        "y": 411.4415131361729
+      },
+      "n3": {
+        "x": 4262.888322033634,
+        "y": 821.6155871188159
+      },
+      "n4": {
+        "x": 4127.659539693251,
+        "y": 491.91538175331806
+      },
+      "n5": {
+        "x": 3909.339884474927,
+        "y": 372.5935270223052
+      },
+      "n6": {
+        "x": 2699.835519652832,
+        "y": 720.2827873228803
+      },
+      "n8": {
+        "x": 3286.288611803684,
+        "y": 580.0735251020764
+      },
+      "n9": {
+        "x": 3922.106445283108,
+        "y": 915.941694105217
+      },
+      "rmGear2": {
+        "x": 2938.769357957489,
+        "y": 320.7736551626673
+      },
+      "vmGear": {
+        "x": 3009.001630198874,
+        "y": 708.0438577492287
+      },
+      "wGear2": {
+        "x": 3531.6981839060395,
+        "y": 319.131549184329
+      }
+    }
+  }
+}
