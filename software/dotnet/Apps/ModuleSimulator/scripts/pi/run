@@ -34,7 +34,7 @@ export NEOMOTIVE_APP_DIR="$APP_DIR"
 # NEOMOTIVE_LAUNCHER_DELEGATED stops a packaged launcher that re-execs from
 # looping forever.
 PACKAGED="$APP_DIR/app-current/launcher/run"
-if [ -z "${NEOMOTIVE_LAUNCHER_DELEGATED:-}" ] && [ -r "$PACKAGED" ]; then
+if [ -z "${NEOMOTIVE_LAUNCHER_DELEGATED:-}" ] && [ -s "$PACKAGED" ]; then
     if sh -n "$PACKAGED" 2>/dev/null; then
         NEOMOTIVE_LAUNCHER_DELEGATED=1
         export NEOMOTIVE_LAUNCHER_DELEGATED
@@ -94,12 +94,15 @@ fi
 # atomically (current→previous, staging→current) without touching the running
 # file. Pre-A/B payloads put the binary directly in $APP_DIR; keep starting
 # those so a device that has not been migrated still boots.
-if [ -f "$APP_DIR/app-current/simulator" ]; then
+if [ -s "$APP_DIR/app-current/simulator" ]; then
     BIN="$APP_DIR/app-current/simulator"
-elif [ -f "$APP_DIR/simulator" ]; then
+elif [ -s "$APP_DIR/app-previous/simulator" ]; then
+    echo "run: app-current simulator missing or empty, falling back to app-previous" >&2
+    BIN="$APP_DIR/app-previous/simulator"
+elif [ -s "$APP_DIR/simulator" ]; then
     BIN="$APP_DIR/simulator"
 else
-    echo "run: no simulator binary in $APP_DIR/app-current or $APP_DIR" >&2
+    echo "run: no valid simulator binary in $APP_DIR/app-current, $APP_DIR/app-previous, or $APP_DIR" >&2
     exit 1
 fi
 
@@ -119,8 +122,10 @@ while :; do
     "$BIN" "$@" && rc=0 || rc=$?
     [ "$rc" -eq 42 ] || exit "$rc"
 
-    if [ -f "$APP_DIR/app-current/simulator" ]; then
+    if [ -s "$APP_DIR/app-current/simulator" ]; then
         BIN="$APP_DIR/app-current/simulator"
+    elif [ -s "$APP_DIR/app-previous/simulator" ]; then
+        BIN="$APP_DIR/app-previous/simulator"
     fi
     [ -x "$BIN" ] || chmod +x "$BIN"
     echo "run: restarting after update -> $BIN" >&2

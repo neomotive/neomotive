@@ -10,3 +10,4 @@ software/dotnet/publish/
 
 # Update packages produced by scripts/create-update-package.ps1
 dist/
+generated/

@@ -1,10 +1,11 @@
 using System.IO.Compression;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text.Json;
 
 namespace Neomotive.Update;
 
-public static class UpdatePackage
+public static partial class UpdatePackage
 {
     public static UpdateManifest ReadManifest(string zipPath)
     {
@@ -30,6 +31,8 @@ public static class UpdatePackage
         {
             ZipFile.ExtractToDirectory(zipPath, stagingDir);
             VerifyHashes(manifest, stagingDir);
+            EnsureExecutablePermissions(stagingDir);
+            SyncDisk();
         }
         catch
         {
@@ -37,6 +40,49 @@ public static class UpdatePackage
             throw;
         }
     }
+
+    public static void EnsureExecutablePermissions(string stagingDir)
+    {
+        if (!OperatingSystem.IsLinux())
+            return;
+
+        try
+        {
+            var executables = new[]
+            {
+                Path.Combine(stagingDir, "app", "scantool"),
+                Path.Combine(stagingDir, "app", "simulator"),
+                Path.Combine(stagingDir, "app", "createdump"),
+                Path.Combine(stagingDir, "app", "launcher", "run"),
+                Path.Combine(stagingDir, "scantool"),
+                Path.Combine(stagingDir, "simulator"),
+                Path.Combine(stagingDir, "createdump"),
+                Path.Combine(stagingDir, "launcher", "run")
+            };
+
+            foreach (var exe in executables)
+            {
+                if (File.Exists(exe))
+                {
+                    var mode = File.GetUnixFileMode(exe);
+                    File.SetUnixFileMode(exe, mode | UnixFileMode.UserExecute | UnixFileMode.GroupExecute | UnixFileMode.OtherExecute);
+                }
+            }
+        }
+        catch { /* best-effort */ }
+    }
+
+    public static void SyncDisk()
+    {
+        if (OperatingSystem.IsLinux())
+        {
+            try { LibcSync(); }
+            catch { }
+        }
+    }
+
+    [LibraryImport("libc", EntryPoint = "sync")]
+    private static partial void LibcSync();
 
     private static void VerifyHashes(UpdateManifest manifest, string stagingDir)
     {

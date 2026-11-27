@@ -249,6 +249,7 @@ public sealed class UpdateService : IDisposable
         // spawned from a dying process on the Pi is orphaned into a session with
         // no display. Exiting with an agreed code lets the launcher — which
         // still owns the tty/DRM handle — start the new binary cleanly.
+        UpdatePackage.SyncDisk();
         Environment.Exit(RestartExitCode);
     }
 

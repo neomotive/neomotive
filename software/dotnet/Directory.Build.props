@@ -1,0 +1,17 @@
+<Project>
+
+  <!--
+    The Meadow libraries live in a sibling checkout (F:\repos\wilderness) that only exists on a
+    developer machine. CI deliberately does NOT check those repos out any more: building them from
+    source is what produced the broken 1.1.1 update package (source-built Meadow.Contracts compiled
+    as 1.0.0.0 while the Meadow NuGet assemblies bind to 3.0.1.0, and the device crash-looped).
+
+    So: reference the source when it is present, the published packages when it is not. Set
+    UseMeadowSource=false to force the package path locally and reproduce a CI build.
+  -->
+  <PropertyGroup>
+    <MeadowSourceRoot Condition="'$(MeadowSourceRoot)' == ''">$(MSBuildThisFileDirectory)..\..\..\wilderness\</MeadowSourceRoot>
+    <UseMeadowSource Condition="'$(UseMeadowSource)' == ''">$([System.IO.Directory]::Exists('$(MeadowSourceRoot)Meadow.Foundation'))</UseMeadowSource>
+  </PropertyGroup>
+
+</Project>

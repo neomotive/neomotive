@@ -127,6 +127,7 @@ public sealed class UpdateApplicator(string baseDir)
             Directory.Delete(StagingDir, recursive: true);
 
         WriteState(new UpdateState { PendingVersion = manifest.Version });
+        UpdatePackage.SyncDisk();
     }
 
     private void ApplyConfigOnly()
@@ -139,6 +140,7 @@ public sealed class UpdateApplicator(string baseDir)
 
         if (Directory.Exists(StagingDir))
             Directory.Delete(StagingDir, recursive: true);
+        UpdatePackage.SyncDisk();
     }
 
     /// <summary>

@@ -29,7 +29,7 @@ export NEOMOTIVE_APP_DIR="$APP_DIR"
 # NEOMOTIVE_LAUNCHER_DELEGATED stops a packaged launcher that re-execs from
 # looping forever.
 PACKAGED="$APP_DIR/app-current/launcher/run"
-if [ -z "${NEOMOTIVE_LAUNCHER_DELEGATED:-}" ] && [ -r "$PACKAGED" ]; then
+if [ -z "${NEOMOTIVE_LAUNCHER_DELEGATED:-}" ] && [ -s "$PACKAGED" ]; then
     if sh -n "$PACKAGED" 2>/dev/null; then
         NEOMOTIVE_LAUNCHER_DELEGATED=1
         export NEOMOTIVE_LAUNCHER_DELEGATED
@@ -89,12 +89,15 @@ fi
 # atomically (current→previous, staging→current) without touching the running
 # file. Pre-A/B payloads put the binary directly in $APP_DIR; keep starting
 # those so a device that has not been migrated still boots.
-if [ -f "$APP_DIR/app-current/scantool" ]; then
+if [ -s "$APP_DIR/app-current/scantool" ]; then
     BIN="$APP_DIR/app-current/scantool"
-elif [ -f "$APP_DIR/scantool" ]; then
+elif [ -s "$APP_DIR/app-previous/scantool" ]; then
+    echo "run: app-current scantool missing or empty, falling back to app-previous" >&2
+    BIN="$APP_DIR/app-previous/scantool"
+elif [ -s "$APP_DIR/scantool" ]; then
     BIN="$APP_DIR/scantool"
 else
-    echo "run: no scantool binary in $APP_DIR/app-current or $APP_DIR" >&2
+    echo "run: no valid scantool binary in $APP_DIR/app-current, $APP_DIR/app-previous, or $APP_DIR" >&2
     exit 1
 fi
 
@@ -114,8 +117,10 @@ while :; do
     "$BIN" "$@" && rc=0 || rc=$?
     [ "$rc" -eq 42 ] || exit "$rc"
 
-    if [ -f "$APP_DIR/app-current/scantool" ]; then
+    if [ -s "$APP_DIR/app-current/scantool" ]; then
         BIN="$APP_DIR/app-current/scantool"
+    elif [ -s "$APP_DIR/app-previous/scantool" ]; then
+        BIN="$APP_DIR/app-previous/scantool"
     fi
     [ -x "$BIN" ] || chmod +x "$BIN"
     echo "run: restarting after update -> $BIN" >&2
