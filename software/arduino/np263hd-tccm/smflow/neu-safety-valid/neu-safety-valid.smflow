@@ -1,0 +1,62 @@
+{
+  "formatVersion": 4,
+  "name": "untitled",
+  "target": "atmega328-nano",
+  "targets": [
+    "atmega328-nano"
+  ],
+  "tasks": [
+    {
+      "name": "main",
+      "periodMs": 10
+    }
+  ],
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "digital-input",
+      "name": "Input1"
+    },
+    {
+      "id": "n2",
+      "type": "digital-output",
+      "name": "Output1"
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "n1",
+        "port": "value"
+      },
+      "to": {
+        "node": "n2",
+        "port": "value"
+      }
+    }
+  ],
+  "hardware": [
+    {
+      "logical": "Input1",
+      "direction": "input",
+      "type": "bool"
+    },
+    {
+      "logical": "Output1",
+      "direction": "output",
+      "type": "bool"
+    }
+  ],
+  "ui": {
+    "nodes": {
+      "n1": {
+        "x": 181.49611115971825,
+        "y": 199.7886637234962
+      },
+      "n2": {
+        "x": 423.03799508080306,
+        "y": 199.86187554602088
+      }
+    }
+  }
+}

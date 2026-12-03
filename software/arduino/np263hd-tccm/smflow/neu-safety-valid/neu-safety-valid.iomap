@@ -1,0 +1,10 @@
+{
+  "formatVersion": 1,
+  "project": "untitled",
+  "bindings": {
+    "atmega328-nano": {
+      "Input1": "D10",
+      "Output1": "D13"
+    }
+  }
+}

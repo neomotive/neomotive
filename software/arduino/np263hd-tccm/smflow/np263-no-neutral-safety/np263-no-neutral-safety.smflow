@@ -1,0 +1,1497 @@
+{
+  "formatVersion": 8,
+  "name": "untitled",
+  "target": "atmega328-nano",
+  "targets": [
+    "atmega328-nano",
+    "simulator"
+  ],
+  "tasks": [
+    {
+      "name": "main",
+      "periodMs": 100
+    }
+  ],
+  "nodes": [
+    {
+      "id": "enc",
+      "type": "analog-input",
+      "name": "EncoderPos"
+    },
+    {
+      "id": "map",
+      "type": "range-map",
+      "properties": {
+        "breakpoints": "0.6,1.44,2.25,3.09,4.2",
+        "values": "0,4,5,2,3,0"
+      }
+    },
+    {
+      "id": "settle",
+      "type": "debounce",
+      "properties": {
+        "stableMs": "200",
+        "type": "int32"
+      }
+    },
+    {
+      "id": "posW",
+      "type": "variable-write",
+      "name": "tcasePosition"
+    },
+    {
+      "id": "posTxt",
+      "type": "to-text",
+      "properties": {
+        "format": "{0.000}V, pos {}, cmd {}, flt {}\\n",
+        "type": "int32",
+        "types": "float32,int32,int32,bool"
+      }
+    },
+    {
+      "id": "tick",
+      "type": "blink",
+      "inputs": {
+        "IN": "true"
+      }
+    },
+    {
+      "id": "txP",
+      "type": "serial-tx",
+      "name": "usb"
+    },
+    {
+      "id": "note",
+      "type": "comment",
+      "comment": "\u2502   Voltage   \u2502           Code           \u2502 \u003C 0.6 V     \u2502 0 (below travel / fault) \u2502\n\u2502 0.6\u20131.44 V  \u2502 4 (4LO)                  \u2502\n\u2502 1.44\u20132.25 V \u2502 5 (N)                    \u2502\n\u2502 2.25\u20133.09 V \u2502 2 (2HI)                  \u2502\n\u2502 3.09\u20134.2 V  \u2502 3 (4HI)                  \u2502\n\u2502 \u003E 4.2 V     \u2502 0 (above travel / fault)"
+    },
+    {
+      "id": "ledPos",
+      "type": "variable-read",
+      "name": "tcasePosition"
+    },
+    {
+      "id": "ledMap",
+      "type": "value-map",
+      "properties": {
+        "operator": "==",
+        "type": "int32",
+        "values": "4,5,2,3"
+      }
+    },
+    {
+      "id": "led4lo",
+      "type": "digital-output",
+      "name": "Ind4LO"
+    },
+    {
+      "id": "ledN",
+      "type": "digital-output",
+      "name": "IndN"
+    },
+    {
+      "id": "led2hi",
+      "type": "digital-output",
+      "name": "Ind2HI"
+    },
+    {
+      "id": "led4hi",
+      "type": "digital-output",
+      "name": "Ind4HI"
+    },
+    {
+      "id": "ledNote",
+      "type": "comment",
+      "comment": "Indicators follow the ACTUAL range (encoder), not the dash switch.\nD2 N, D3 4LO, D4 4HI, D5 2HI. HIGH = lit, through a low-side driver (ULN2003 / N-FET).\nNever wire D2-D5 straight to switch pins 3/7/9/10: the LED rail (pin 4) is 12 V.\nCode 0 (fault / out of travel) lights nothing."
+    },
+    {
+      "id": "sw",
+      "type": "analog-input",
+      "name": "SwitchPos"
+    },
+    {
+      "id": "swMap",
+      "type": "range-map",
+      "properties": {
+        "breakpoints": "0.25,1.00,1.75,2.24,2.75,4.01",
+        "values": "0,0,4,2,5,3,0"
+      }
+    },
+    {
+      "id": "swDeb",
+      "type": "debounce",
+      "properties": {
+        "stableMs": "200",
+        "type": "int32"
+      }
+    },
+    {
+      "id": "swValid",
+      "type": "compare",
+      "properties": {
+        "operator": "!=",
+        "type": "int32"
+      },
+      "inputs": {
+        "b": "0"
+      }
+    },
+    {
+      "id": "cmdPrev",
+      "type": "variable-read",
+      "name": "commandedGear"
+    },
+    {
+      "id": "cmdW",
+      "type": "variable-write",
+      "name": "commandedGear"
+    },
+    {
+      "id": "swNote",
+      "type": "comment",
+      "comment": "Dash switch: 5 V -\u003E sw pin 11, sw pin 12 -\u003E A0, 1.0 k pull-down to GND.\n\u003C 0.25 V open | 0.25-1.00 intermediate | 1.00-1.75 4LO(4) | 1.75-2.24 2HI(2)\n2.24-2.75 N(5) | 2.75-4.01 4HI(3) | \u003E 4.01 short.\nOpen, intermediate and short decode to 0, which never changes commandedGear.\ncommandedGear starts at 0 = no command, so the motor stays idle until the switch is read."
+    },
+    {
+      "id": "cmdR",
+      "type": "variable-read",
+      "name": "commandedGear"
+    },
+    {
+      "id": "servo1",
+      "type": "subflow",
+      "properties": {
+        "definition": "servoDeadband"
+      }
+    },
+    {
+      "id": "guard1",
+      "type": "subflow",
+      "properties": {
+        "definition": "motorGuard"
+      }
+    },
+    {
+      "id": "relA",
+      "type": "digital-output",
+      "name": "MotorA"
+    },
+    {
+      "id": "relB",
+      "type": "digital-output",
+      "name": "MotorB"
+    },
+    {
+      "id": "motorNote",
+      "type": "comment",
+      "comment": "Servo on the raw encoder volts: targetV = nominal for commandedGear\n(4LO 1.034, N 1.846, 2HI 2.660, 4HI 3.510). Drive while |targetV - V| \u003E 0.20 V.\nMotorA (D6) runs when the encoder must RISE, MotorB (D7) when it must FALL.\nRelays are active-low: HIGH = off, so both idle HIGH (motor braked).\nWhich polarity raises the encoder is still TBD: if it runs the wrong way, swap D6/D7.\nDriving longer than 6 s latches a fault (motor off) until the switch moves.\nNo GS3000 neutral-safety interlock in this flow."
+    },
+    {
+      "id": "targetV",
+      "type": "lookup",
+      "name": "targetV",
+      "properties": {
+        "default": "0.0",
+        "keyType": "int32",
+        "keys": "4,5,2,3",
+        "type": "float32",
+        "values": "1.034,1.846,2.660,3.510"
+      }
+    },
+    {
+      "id": "cmdSel",
+      "type": "select",
+      "properties": {
+        "type": "int32"
+      }
+    },
+    {
+      "id": "n1",
+      "type": "connector",
+      "name": "A",
+      "properties": {
+        "direction": "in",
+        "partner": "n2"
+      }
+    },
+    {
+      "id": "n2",
+      "type": "connector",
+      "name": "A",
+      "properties": {
+        "direction": "out",
+        "partner": "n1"
+      }
+    },
+    {
+      "id": "n3",
+      "type": "connector",
+      "name": "B",
+      "properties": {
+        "direction": "in",
+        "partner": "n4"
+      }
+    },
+    {
+      "id": "n4",
+      "type": "connector",
+      "name": "B",
+      "properties": {
+        "direction": "out",
+        "partner": "n3"
+      }
+    },
+    {
+      "id": "n5",
+      "type": "connector",
+      "name": "C",
+      "properties": {
+        "direction": "in",
+        "partner": "n6"
+      }
+    },
+    {
+      "id": "n6",
+      "type": "connector",
+      "name": "C",
+      "properties": {
+        "direction": "out",
+        "partner": "n5"
+      }
+    },
+    {
+      "id": "n7",
+      "type": "connector",
+      "name": "D",
+      "properties": {
+        "direction": "in",
+        "partner": "n8"
+      }
+    },
+    {
+      "id": "n8",
+      "type": "connector",
+      "name": "D",
+      "properties": {
+        "direction": "out",
+        "partner": "n7"
+      }
+    },
+    {
+      "id": "n9",
+      "type": "connector",
+      "name": "E",
+      "properties": {
+        "direction": "in",
+        "partner": "n10"
+      }
+    },
+    {
+      "id": "n10",
+      "type": "connector",
+      "name": "E",
+      "properties": {
+        "direction": "out",
+        "partner": "n9"
+      }
+    },
+    {
+      "id": "n11",
+      "type": "connector",
+      "name": "F",
+      "properties": {
+        "direction": "in",
+        "partner": "n12"
+      }
+    },
+    {
+      "id": "n12",
+      "type": "connector",
+      "name": "F",
+      "properties": {
+        "direction": "out",
+        "partner": "n11"
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "enc",
+        "port": "value"
+      },
+      "to": {
+        "node": "map",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "map",
+        "port": "value"
+      },
+      "to": {
+        "node": "settle",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "settle",
+        "port": "out"
+      },
+      "to": {
+        "node": "posW",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "posTxt",
+        "port": "text"
+      },
+      "to": {
+        "node": "txP",
+        "port": "data"
+      }
+    },
+    {
+      "from": {
+        "node": "tick",
+        "port": "Q"
+      },
+      "to": {
+        "node": "txP",
+        "port": "send"
+      }
+    },
+    {
+      "from": {
+        "node": "ledPos",
+        "port": "value"
+      },
+      "to": {
+        "node": "ledMap",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "ledMap",
+        "port": "out1"
+      },
+      "to": {
+        "node": "led4lo",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "ledMap",
+        "port": "out2"
+      },
+      "to": {
+        "node": "ledN",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "ledMap",
+        "port": "out3"
+      },
+      "to": {
+        "node": "led2hi",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "ledMap",
+        "port": "out4"
+      },
+      "to": {
+        "node": "led4hi",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "sw",
+        "port": "value"
+      },
+      "to": {
+        "node": "swMap",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "swMap",
+        "port": "value"
+      },
+      "to": {
+        "node": "swDeb",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "swDeb",
+        "port": "out"
+      },
+      "to": {
+        "node": "swValid",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "cmdR",
+        "port": "value"
+      },
+      "to": {
+        "node": "targetV",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "swValid",
+        "port": "out"
+      },
+      "to": {
+        "node": "cmdSel",
+        "port": "cond"
+      }
+    },
+    {
+      "from": {
+        "node": "swDeb",
+        "port": "out"
+      },
+      "to": {
+        "node": "cmdSel",
+        "port": "whenTrue"
+      }
+    },
+    {
+      "from": {
+        "node": "cmdPrev",
+        "port": "value"
+      },
+      "to": {
+        "node": "cmdSel",
+        "port": "whenFalse"
+      }
+    },
+    {
+      "from": {
+        "node": "cmdSel",
+        "port": "out"
+      },
+      "to": {
+        "node": "cmdW",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "targetV",
+        "port": "value"
+      },
+      "to": {
+        "node": "servo1",
+        "port": "target"
+      }
+    },
+    {
+      "from": {
+        "node": "targetV",
+        "port": "matched"
+      },
+      "to": {
+        "node": "servo1",
+        "port": "enable"
+      }
+    },
+    {
+      "from": {
+        "node": "servo1",
+        "port": "up"
+      },
+      "to": {
+        "node": "guard1",
+        "port": "up"
+      }
+    },
+    {
+      "from": {
+        "node": "servo1",
+        "port": "down"
+      },
+      "to": {
+        "node": "guard1",
+        "port": "down"
+      }
+    },
+    {
+      "from": {
+        "node": "guard1",
+        "port": "MotorA"
+      },
+      "to": {
+        "node": "relA",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "guard1",
+        "port": "MotorB"
+      },
+      "to": {
+        "node": "relB",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "enc",
+        "port": "value"
+      },
+      "to": {
+        "node": "n1",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "n2",
+        "port": "out"
+      },
+      "to": {
+        "node": "servo1",
+        "port": "actual"
+      }
+    },
+    {
+      "from": {
+        "node": "enc",
+        "port": "value"
+      },
+      "to": {
+        "node": "n3",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "n4",
+        "port": "out"
+      },
+      "to": {
+        "node": "posTxt",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "cmdR",
+        "port": "value"
+      },
+      "to": {
+        "node": "n5",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "n6",
+        "port": "out"
+      },
+      "to": {
+        "node": "posTxt",
+        "port": "value3"
+      }
+    },
+    {
+      "from": {
+        "node": "swDeb",
+        "port": "changed"
+      },
+      "to": {
+        "node": "n7",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "n8",
+        "port": "out"
+      },
+      "to": {
+        "node": "guard1",
+        "port": "changed"
+      }
+    },
+    {
+      "from": {
+        "node": "n10",
+        "port": "out"
+      },
+      "to": {
+        "node": "posTxt",
+        "port": "value4"
+      }
+    },
+    {
+      "from": {
+        "node": "guard1",
+        "port": "fault"
+      },
+      "to": {
+        "node": "n9",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "ledPos",
+        "port": "value"
+      },
+      "to": {
+        "node": "n11",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "n12",
+        "port": "out"
+      },
+      "to": {
+        "node": "posTxt",
+        "port": "value2"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "name": "tcasePosition",
+      "type": "int32",
+      "initial": "0"
+    },
+    {
+      "name": "commandedGear",
+      "type": "int32",
+      "initial": "0"
+    }
+  ],
+  "hardware": [
+    {
+      "logical": "EncoderPos",
+      "direction": "input",
+      "type": "float32"
+    },
+    {
+      "logical": "Ind4LO",
+      "direction": "output",
+      "type": "bool"
+    },
+    {
+      "logical": "IndN",
+      "direction": "output",
+      "type": "bool"
+    },
+    {
+      "logical": "Ind2HI",
+      "direction": "output",
+      "type": "bool"
+    },
+    {
+      "logical": "Ind4HI",
+      "direction": "output",
+      "type": "bool"
+    },
+    {
+      "logical": "SwitchPos",
+      "direction": "input",
+      "type": "float32"
+    },
+    {
+      "logical": "MotorA",
+      "direction": "output",
+      "type": "bool"
+    },
+    {
+      "logical": "MotorB",
+      "direction": "output",
+      "type": "bool"
+    }
+  ],
+  "ui": {
+    "nodes": {
+      "cmdPrev": {
+        "x": 720.6729482870046,
+        "y": 677.6896596634537
+      },
+      "cmdR": {
+        "x": 0,
+        "y": 1000
+      },
+      "cmdSel": {
+        "x": 960,
+        "y": 500
+      },
+      "cmdW": {
+        "x": 1200,
+        "y": 500
+      },
+      "enc": {
+        "x": 0,
+        "y": 0
+      },
+      "guard1": {
+        "x": 1279.1999999999998,
+        "y": 1066.6000000000001
+      },
+      "led2hi": {
+        "x": 1573.2253769967476,
+        "y": 106.83517537985335
+      },
+      "led4hi": {
+        "x": 1573.2253769967476,
+        "y": 216.83517537985335
+      },
+      "led4lo": {
+        "x": 1573.2253769967476,
+        "y": -113.16482462014665
+      },
+      "ledMap": {
+        "x": 1253.2253769967476,
+        "y": -53.164824620146646
+      },
+      "ledN": {
+        "x": 1573.2253769967476,
+        "y": -3.1648246201466463
+      },
+      "ledNote": {
+        "x": 1833.2253769967476,
+        "y": -53.164824620146646,
+        "commentExpanded": true,
+        "width": 282.2384252044419,
+        "height": 190.6655263551429
+      },
+      "ledPos": {
+        "x": 1013.2253769967476,
+        "y": -53.164824620146646
+      },
+      "map": {
+        "x": 240,
+        "y": 0
+      },
+      "motorNote": {
+        "x": 0,
+        "y": 1180,
+        "commentExpanded": true
+      },
+      "n1": {
+        "x": 295.21014904804235,
+        "y": 129.11189328947432
+      },
+      "n10": {
+        "x": 1619.9504680891748,
+        "y": 676.8446232046148
+      },
+      "n11": {
+        "x": 1257.9856032658115,
+        "y": 143.0992802437986
+      },
+      "n12": {
+        "x": 1524.4553456936699,
+        "y": 526.9052700215167
+      },
+      "n2": {
+        "x": 627.8871043641204,
+        "y": 985.9119354432644
+      },
+      "n3": {
+        "x": 296.27692184890446,
+        "y": 184.32006691553931
+      },
+      "n4": {
+        "x": 1563.1984958851478,
+        "y": 451.0704729146811
+      },
+      "n5": {
+        "x": 249.39485785427334,
+        "y": 951.7054301960787
+      },
+      "n6": {
+        "x": 1561.9647573589734,
+        "y": 601.5865731079704
+      },
+      "n7": {
+        "x": 755.1154955379851,
+        "y": 617.8109217941252
+      },
+      "n8": {
+        "x": 1161.1948080770949,
+        "y": 1043.0020811329916
+      },
+      "n9": {
+        "x": 1526.3142324448809,
+        "y": 1198.4531354309788
+      },
+      "note": {
+        "x": 0,
+        "y": 140,
+        "commentExpanded": true
+      },
+      "posTxt": {
+        "x": 1722.5240549704693,
+        "y": 490.57744639914256
+      },
+      "posW": {
+        "x": 720,
+        "y": 0
+      },
+      "relA": {
+        "x": 1680,
+        "y": 940
+      },
+      "relB": {
+        "x": 1680,
+        "y": 1080
+      },
+      "servo1": {
+        "x": 768,
+        "y": 1008
+      },
+      "settle": {
+        "x": 480,
+        "y": 0
+      },
+      "sw": {
+        "x": -4.934954104698079,
+        "y": 513.3109402067115
+      },
+      "swDeb": {
+        "x": 462.7276606335571,
+        "y": 517.012155785235
+      },
+      "swMap": {
+        "x": 223.96139915973157,
+        "y": 513.3109402067114
+      },
+      "swNote": {
+        "x": 0,
+        "y": 660,
+        "commentExpanded": true
+      },
+      "swValid": {
+        "x": 720,
+        "y": 440
+      },
+      "targetV": {
+        "x": 327.5954353583895,
+        "y": 1017.2723393664428
+      },
+      "tick": {
+        "x": 1722.5240549704693,
+        "y": 650.5774463991426
+      },
+      "txP": {
+        "x": 1982.5240549704693,
+        "y": 550.5774463991426
+      }
+    },
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Actual range (encoder \u2192 tcasePosition)",
+        "x": -24,
+        "y": -38,
+        "width": 948,
+        "height": 322,
+        "task": "main"
+      },
+      {
+        "id": "g2",
+        "label": "Serial telemetry",
+        "x": 1438.5240549704693,
+        "y": 412.57744639914256,
+        "width": 748,
+        "height": 382,
+        "task": "main"
+      },
+      {
+        "id": "g3",
+        "label": "Dash switch \u2192 commandedGear",
+        "x": -24,
+        "y": 402,
+        "width": 1428,
+        "height": 402,
+        "task": "main"
+      },
+      {
+        "id": "g4",
+        "label": "Servo \u002B motor guard \u2192 relays (D6/D7), 6 s stall latch",
+        "x": -24,
+        "y": 902,
+        "width": 1908,
+        "height": 422,
+        "task": "main"
+      },
+      {
+        "id": "g6",
+        "label": "Range indicators (D2\u2013D5)",
+        "x": 989.2253769967476,
+        "y": -151.16482462014665,
+        "width": 1150.238425204442,
+        "height": 512,
+        "task": "main"
+      }
+    ]
+  },
+  "subflows": [
+    {
+      "id": "servoDeadband",
+      "name": "Servo Deadband",
+      "description": "Bang-bang servo: up when actual is more than 0.20 below target, down when more than 0.20 above, only while enable is true.",
+      "nodes": [
+        {
+          "id": "in_EncoderPos",
+          "type": "subflow-input",
+          "name": "actual",
+          "properties": {
+            "type": "float32"
+          }
+        },
+        {
+          "id": "in_targetV",
+          "type": "subflow-input",
+          "name": "target",
+          "properties": {
+            "type": "float32"
+          }
+        },
+        {
+          "id": "in_targetV2",
+          "type": "subflow-input",
+          "name": "enable",
+          "properties": {
+            "type": "bool"
+          }
+        },
+        {
+          "id": "err",
+          "type": "subtract",
+          "properties": {
+            "type": "float32"
+          }
+        },
+        {
+          "id": "wantUp",
+          "type": "compare",
+          "properties": {
+            "operator": "\u003E",
+            "type": "float32"
+          },
+          "inputs": {
+            "b": "0.20"
+          }
+        },
+        {
+          "id": "wantDn",
+          "type": "compare",
+          "properties": {
+            "operator": "\u003C",
+            "type": "float32"
+          },
+          "inputs": {
+            "b": "-0.20"
+          }
+        },
+        {
+          "id": "okUp",
+          "type": "and"
+        },
+        {
+          "id": "okDn",
+          "type": "and"
+        },
+        {
+          "id": "out_a",
+          "type": "subflow-output",
+          "name": "up",
+          "properties": {
+            "type": "bool"
+          }
+        },
+        {
+          "id": "out_b",
+          "type": "subflow-output",
+          "name": "down",
+          "properties": {
+            "type": "bool"
+          }
+        }
+      ],
+      "connections": [
+        {
+          "from": {
+            "node": "err",
+            "port": "out"
+          },
+          "to": {
+            "node": "wantUp",
+            "port": "a"
+          }
+        },
+        {
+          "from": {
+            "node": "err",
+            "port": "out"
+          },
+          "to": {
+            "node": "wantDn",
+            "port": "a"
+          }
+        },
+        {
+          "from": {
+            "node": "wantUp",
+            "port": "out"
+          },
+          "to": {
+            "node": "okUp",
+            "port": "b"
+          }
+        },
+        {
+          "from": {
+            "node": "wantDn",
+            "port": "out"
+          },
+          "to": {
+            "node": "okDn",
+            "port": "b"
+          }
+        },
+        {
+          "from": {
+            "node": "in_EncoderPos",
+            "port": "value"
+          },
+          "to": {
+            "node": "err",
+            "port": "b"
+          }
+        },
+        {
+          "from": {
+            "node": "in_targetV",
+            "port": "value"
+          },
+          "to": {
+            "node": "err",
+            "port": "a"
+          }
+        },
+        {
+          "from": {
+            "node": "in_targetV2",
+            "port": "value"
+          },
+          "to": {
+            "node": "okUp",
+            "port": "a"
+          }
+        },
+        {
+          "from": {
+            "node": "in_targetV2",
+            "port": "value"
+          },
+          "to": {
+            "node": "okDn",
+            "port": "a"
+          }
+        },
+        {
+          "from": {
+            "node": "okUp",
+            "port": "out"
+          },
+          "to": {
+            "node": "out_a",
+            "port": "value"
+          }
+        },
+        {
+          "from": {
+            "node": "okDn",
+            "port": "out"
+          },
+          "to": {
+            "node": "out_b",
+            "port": "value"
+          }
+        }
+      ],
+      "ui": {
+        "nodes": {
+          "err": {
+            "x": 480,
+            "y": 1000
+          },
+          "in_EncoderPos": {
+            "x": 265.1272857655074,
+            "y": 1005.0770885622086
+          },
+          "in_targetV": {
+            "x": 266.7049121548942,
+            "y": 898.9171746145572
+          },
+          "in_targetV2": {
+            "x": 263.1552527787738,
+            "y": 1116.9594836859087
+          },
+          "okDn": {
+            "x": 960,
+            "y": 1080
+          },
+          "okUp": {
+            "x": 960,
+            "y": 940
+          },
+          "out_a": {
+            "x": 1180,
+            "y": 940
+          },
+          "out_b": {
+            "x": 1180,
+            "y": 1020
+          },
+          "wantDn": {
+            "x": 720,
+            "y": 1080
+          },
+          "wantUp": {
+            "x": 720,
+            "y": 940
+          }
+        }
+      }
+    },
+    {
+      "id": "motorGuard",
+      "name": "Motor Guard",
+      "description": "Passes up/down to the motor relays, but latches them off if the motor runs 6 s without the switch changing. Moving the switch clears the latch.",
+      "nodes": [
+        {
+          "id": "in_changed",
+          "type": "subflow-input",
+          "name": "changed",
+          "properties": {
+            "type": "bool"
+          }
+        },
+        {
+          "id": "in_up",
+          "type": "subflow-input",
+          "name": "up",
+          "properties": {
+            "type": "bool"
+          }
+        },
+        {
+          "id": "in_down",
+          "type": "subflow-input",
+          "name": "down",
+          "properties": {
+            "type": "bool"
+          }
+        },
+        {
+          "id": "moving",
+          "type": "or"
+        },
+        {
+          "id": "noChange",
+          "type": "not"
+        },
+        {
+          "id": "timing",
+          "type": "and"
+        },
+        {
+          "id": "tmo",
+          "type": "ton",
+          "properties": {
+            "presetTime": "6000"
+          }
+        },
+        {
+          "id": "fault",
+          "type": "set-reset"
+        },
+        {
+          "id": "noFault",
+          "type": "not"
+        },
+        {
+          "id": "runUp",
+          "type": "and"
+        },
+        {
+          "id": "runDn",
+          "type": "and"
+        },
+        {
+          "id": "out_MotorA",
+          "type": "subflow-output",
+          "name": "MotorA",
+          "properties": {
+            "type": "bool"
+          }
+        },
+        {
+          "id": "out_MotorB",
+          "type": "subflow-output",
+          "name": "MotorB",
+          "properties": {
+            "type": "bool"
+          }
+        },
+        {
+          "id": "out_fault",
+          "type": "subflow-output",
+          "name": "fault",
+          "properties": {
+            "type": "bool"
+          }
+        }
+      ],
+      "connections": [
+        {
+          "from": {
+            "node": "moving",
+            "port": "out"
+          },
+          "to": {
+            "node": "timing",
+            "port": "a"
+          }
+        },
+        {
+          "from": {
+            "node": "noChange",
+            "port": "out"
+          },
+          "to": {
+            "node": "timing",
+            "port": "b"
+          }
+        },
+        {
+          "from": {
+            "node": "timing",
+            "port": "out"
+          },
+          "to": {
+            "node": "tmo",
+            "port": "IN"
+          }
+        },
+        {
+          "from": {
+            "node": "tmo",
+            "port": "Q"
+          },
+          "to": {
+            "node": "fault",
+            "port": "S"
+          }
+        },
+        {
+          "from": {
+            "node": "fault",
+            "port": "Q"
+          },
+          "to": {
+            "node": "noFault",
+            "port": "in"
+          }
+        },
+        {
+          "from": {
+            "node": "noFault",
+            "port": "out"
+          },
+          "to": {
+            "node": "runUp",
+            "port": "b"
+          }
+        },
+        {
+          "from": {
+            "node": "noFault",
+            "port": "out"
+          },
+          "to": {
+            "node": "runDn",
+            "port": "b"
+          }
+        },
+        {
+          "from": {
+            "node": "in_changed",
+            "port": "value"
+          },
+          "to": {
+            "node": "noChange",
+            "port": "in"
+          }
+        },
+        {
+          "from": {
+            "node": "in_changed",
+            "port": "value"
+          },
+          "to": {
+            "node": "fault",
+            "port": "R"
+          }
+        },
+        {
+          "from": {
+            "node": "in_up",
+            "port": "value"
+          },
+          "to": {
+            "node": "moving",
+            "port": "a"
+          }
+        },
+        {
+          "from": {
+            "node": "in_up",
+            "port": "value"
+          },
+          "to": {
+            "node": "runUp",
+            "port": "a"
+          }
+        },
+        {
+          "from": {
+            "node": "in_down",
+            "port": "value"
+          },
+          "to": {
+            "node": "moving",
+            "port": "b"
+          }
+        },
+        {
+          "from": {
+            "node": "in_down",
+            "port": "value"
+          },
+          "to": {
+            "node": "runDn",
+            "port": "a"
+          }
+        },
+        {
+          "from": {
+            "node": "runUp",
+            "port": "out"
+          },
+          "to": {
+            "node": "out_MotorA",
+            "port": "value"
+          }
+        },
+        {
+          "from": {
+            "node": "runDn",
+            "port": "out"
+          },
+          "to": {
+            "node": "out_MotorB",
+            "port": "value"
+          }
+        },
+        {
+          "from": {
+            "node": "fault",
+            "port": "Q"
+          },
+          "to": {
+            "node": "out_fault",
+            "port": "value"
+          }
+        }
+      ],
+      "ui": {
+        "nodes": {
+          "fault": {
+            "x": 1226.2693682955896,
+            "y": 1479.3802145411207
+          },
+          "in_changed": {
+            "x": 260,
+            "y": 940
+          },
+          "in_down": {
+            "x": 260,
+            "y": 1100
+          },
+          "in_up": {
+            "x": 260,
+            "y": 1020
+          },
+          "moving": {
+            "x": 588.7008343265793,
+            "y": 1332.419547079857
+          },
+          "noChange": {
+            "x": 488.15256257449334,
+            "y": 1496.8772348033374
+          },
+          "noFault": {
+            "x": 1440,
+            "y": 1560
+          },
+          "out_MotorA": {
+            "x": 1660,
+            "y": 940
+          },
+          "out_MotorB": {
+            "x": 1660,
+            "y": 1020
+          },
+          "runDn": {
+            "x": 1440,
+            "y": 1089.9642431466032
+          },
+          "runUp": {
+            "x": 1440,
+            "y": 940
+          },
+          "timing": {
+            "x": 720,
+            "y": 1560
+          },
+          "tmo": {
+            "x": 960,
+            "y": 1560
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "formatVersion": 1,
+  "project": "untitled",
+  "bindings": {
+    "atmega328-nano": {
+      "EncoderPos": "A1",
+      "Ind2HI": "D5",
+      "Ind4HI": "D4",
+      "Ind4LO": "D3",
+      "IndN": "D2",
+      "MotorA": {
+        "pin": "D6",
+        "activeLow": true
+      },
+      "MotorB": {
+        "pin": "D7",
+        "activeLow": true
+      },
+      "NeutralSafety": {
+        "pin": "D10",
+        "resistor": "pullUp"
+      },
+      "SwitchPos": "A0"
+    }
+  },
+  "serial": {
+    "atmega328-nano": {
+      "usb": {
+        "bus": "uart0",
+        "baud": 9600,
+        "txCapacity": 64,
+        "txBufferOctets": 64
+      }
+    }
+  }
+}
