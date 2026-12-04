@@ -1,0 +1,103 @@
+{
+  "formatVersion": 7,
+  "name": "untitled",
+  "target": "atmega328-nano",
+  "targets": [
+    "atmega328-nano",
+    "simulator"
+  ],
+  "tasks": [
+    {
+      "name": "main",
+      "periodMs": 10
+    }
+  ],
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "digital-output",
+      "name": "Output1"
+    },
+    {
+      "id": "n2",
+      "type": "digital-output",
+      "name": "Output2"
+    },
+    {
+      "id": "n3",
+      "type": "pulse-generator",
+      "inputs": {
+        "IN": "true",
+        "pause": "false"
+      }
+    },
+    {
+      "id": "n4",
+      "type": "not"
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "n3",
+        "port": "Q"
+      },
+      "to": {
+        "node": "n1",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "n3",
+        "port": "Q"
+      },
+      "to": {
+        "node": "n4",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "n4",
+        "port": "out"
+      },
+      "to": {
+        "node": "n2",
+        "port": "value"
+      }
+    }
+  ],
+  "hardware": [
+    {
+      "logical": "Output1",
+      "direction": "output",
+      "type": "bool"
+    },
+    {
+      "logical": "Output2",
+      "direction": "output",
+      "type": "bool"
+    }
+  ],
+  "ui": {
+    "nodes": {
+      "n1": {
+        "x": 682.8,
+        "y": 102.40000000000003
+      },
+      "n2": {
+        "x": 708.4,
+        "y": 260.80000000000007
+      },
+      "n3": {
+        "x": 99.6,
+        "y": 151.99999999999997
+      },
+      "n4": {
+        "x": 380.4000000000001,
+        "y": 251.20000000000005
+      }
+    }
+  }
+}

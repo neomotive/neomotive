@@ -9,11 +9,11 @@
       "Ind4LO": "D3",
       "IndN": "D2",
       "MotorA": {
-        "pin": "D6",
+        "pin": "D7",
         "activeLow": true
       },
       "MotorB": {
-        "pin": "D7",
+        "pin": "D6",
         "activeLow": true
       },
       "NeutralSafety": {
@@ -27,9 +27,9 @@
     "atmega328-nano": {
       "usb": {
         "bus": "uart0",
-        "baud": 9600,
-        "txCapacity": 64,
-        "txBufferOctets": 64
+        "baud": 115200,
+        "txCapacity": 128,
+        "txBufferOctets": 128
       }
     }
   }

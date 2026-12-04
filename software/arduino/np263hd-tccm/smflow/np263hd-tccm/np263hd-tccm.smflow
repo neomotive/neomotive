@@ -9,7 +9,7 @@
   "tasks": [
     {
       "name": "main",
-      "periodMs": 100
+      "periodMs": 20
     }
   ],
   "nodes": [
@@ -43,16 +43,21 @@
       "id": "posTxt",
       "type": "to-text",
       "properties": {
-        "format": "{0.000}V, pos {}, cmd {}, flt {}\\n",
+        "format": "{0.000}V p{} c{} flt{} sw{0.000}V A{} B{} up{}\\n",
         "type": "int32",
-        "types": "float32,int32,int32,bool"
+        "types": "float32,int32,int32,bool,float32,bool,bool,bool"
       }
     },
     {
       "id": "tick",
       "type": "blink",
+      "properties": {
+        "timeHigh": "100",
+        "timeLow": "100"
+      },
+      "comment": "set IN to true to enable",
       "inputs": {
-        "IN": "true"
+        "IN": "false"
       }
     },
     {
@@ -126,14 +131,10 @@
       }
     },
     {
-      "id": "swValid",
-      "type": "compare",
+      "id": "permit1",
+      "type": "subflow",
       "properties": {
-        "operator": "!=",
-        "type": "int32"
-      },
-      "inputs": {
-        "b": "0"
+        "definition": "shiftPermit"
       }
     },
     {
@@ -183,7 +184,7 @@
     {
       "id": "motorNote",
       "type": "comment",
-      "comment": "Servo on the raw encoder volts: targetV = nominal for commandedGear\n(4LO 1.034, N 1.846, 2HI 2.660, 4HI 3.510). Drive while |targetV - V| \u003E 0.20 V.\nMotorA (D6) runs when the encoder must RISE, MotorB (D7) when it must FALL.\nRelays are active-low: HIGH = off, so both idle HIGH (motor braked).\nWhich polarity raises the encoder is still TBD: if it runs the wrong way, swap D6/D7.\nDriving longer than 6 s latches a fault (motor off) until the switch moves.\nShifts into/out of 4LO or N need the trans in P/N (D10 low): see the neutral-safety group."
+      "comment": "Servo on the raw encoder volts: targetV = nominal for commandedGear\n(4LO 1.034, N 1.846, 2HI 2.660, 4HI 3.510). Drive while |targetV - V| \u003E 0.20 V.\nMotorA runs when the encoder must RISE, MotorB when it must FALL.\nPolarity confirmed 2026-12-04 from serial log: MotorA is bound to D7, MotorB to D6.\nRelays are active-low: HIGH = off, so both idle HIGH (motor braked).\nEncoder outside 0.6-4.2 V (raw) disables the servo: no searching past mechanical travel.\nDriving longer than 6 s latches a fault (motor off) until the switch moves.\nShifts into/out of 4LO or N need the trans in P/N (D10 low): see the neutral-safety group."
     },
     {
       "id": "targetV",
@@ -318,10 +319,6 @@
       "name": "NeutralSafety"
     },
     {
-      "id": "nsLow",
-      "type": "not"
-    },
-    {
       "id": "nsDeb",
       "type": "debounce",
       "properties": {
@@ -330,80 +327,9 @@
       }
     },
     {
-      "id": "tgtLo",
-      "type": "compare",
-      "properties": {
-        "operator": "\u003E=",
-        "type": "int32"
-      },
-      "inputs": {
-        "b": "4"
-      }
-    },
-    {
       "id": "nsPos",
       "type": "variable-read",
       "name": "tcasePosition"
-    },
-    {
-      "id": "curLo",
-      "type": "compare",
-      "properties": {
-        "operator": "\u003E=",
-        "type": "int32"
-      },
-      "inputs": {
-        "b": "4"
-      }
-    },
-    {
-      "id": "prevLo",
-      "type": "compare",
-      "properties": {
-        "operator": "\u003E=",
-        "type": "int32"
-      },
-      "inputs": {
-        "b": "4"
-      }
-    },
-    {
-      "id": "needsA",
-      "type": "or"
-    },
-    {
-      "id": "needsN",
-      "type": "or"
-    },
-    {
-      "id": "freeShift",
-      "type": "not"
-    },
-    {
-      "id": "allowed",
-      "type": "or"
-    },
-    {
-      "id": "accept",
-      "type": "and"
-    },
-    {
-      "id": "n13",
-      "type": "connector",
-      "name": "G",
-      "properties": {
-        "direction": "in",
-        "partner": "n14"
-      }
-    },
-    {
-      "id": "n14",
-      "type": "connector",
-      "name": "G",
-      "properties": {
-        "direction": "out",
-        "partner": "n13"
-      }
     },
     {
       "id": "n15",
@@ -444,6 +370,109 @@
       "properties": {
         "direction": "out",
         "partner": "n18"
+      }
+    },
+    {
+      "id": "upTimer",
+      "type": "ton",
+      "name": "upTimer",
+      "properties": {
+        "presetTime": "2000"
+      },
+      "comment": "Debug: false for the first 2 s after any reset, so a reset loop shows up as \u0027upfalse\u0027 lines in the log.",
+      "inputs": {
+        "IN": "true"
+      }
+    },
+    {
+      "id": "encInRange",
+      "type": "compare",
+      "name": "encInRange",
+      "properties": {
+        "operator": "!=",
+        "type": "int32"
+      },
+      "comment": "Raw (undebounced) encoder code != 0: inside 0.6-4.2 V travel. Out of travel = motor off immediately, no searching. Move the shaft back by hand to recover.",
+      "inputs": {
+        "b": "0"
+      }
+    },
+    {
+      "id": "servoEnable",
+      "type": "and",
+      "name": "servoEnable",
+      "comment": "Out-of-range safety"
+    },
+    {
+      "id": "n13",
+      "type": "connector",
+      "name": "G",
+      "properties": {
+        "direction": "in",
+        "partner": "n14"
+      }
+    },
+    {
+      "id": "n14",
+      "type": "connector",
+      "name": "G",
+      "properties": {
+        "direction": "out",
+        "partner": "n13"
+      }
+    },
+    {
+      "id": "n20",
+      "type": "connector",
+      "name": "J",
+      "properties": {
+        "direction": "in",
+        "partner": "n21"
+      }
+    },
+    {
+      "id": "n21",
+      "type": "connector",
+      "name": "J",
+      "properties": {
+        "direction": "out",
+        "partner": "n20"
+      }
+    },
+    {
+      "id": "n22",
+      "type": "connector",
+      "name": "K",
+      "properties": {
+        "direction": "in",
+        "partner": "n23"
+      }
+    },
+    {
+      "id": "n23",
+      "type": "connector",
+      "name": "K",
+      "properties": {
+        "direction": "out",
+        "partner": "n22"
+      }
+    },
+    {
+      "id": "n24",
+      "type": "connector",
+      "name": "L",
+      "properties": {
+        "direction": "in",
+        "partner": "n25"
+      }
+    },
+    {
+      "id": "n25",
+      "type": "connector",
+      "name": "L",
+      "properties": {
+        "direction": "out",
+        "partner": "n24"
       }
     }
   ],
@@ -620,16 +649,6 @@
     },
     {
       "from": {
-        "node": "targetV",
-        "port": "matched"
-      },
-      "to": {
-        "node": "servo1",
-        "port": "enable"
-      }
-    },
-    {
-      "from": {
         "node": "servo1",
         "port": "up"
       },
@@ -790,172 +809,12 @@
     },
     {
       "from": {
-        "node": "nsIn",
-        "port": "value"
-      },
-      "to": {
-        "node": "nsLow",
-        "port": "in"
-      }
-    },
-    {
-      "from": {
-        "node": "nsLow",
-        "port": "out"
-      },
-      "to": {
-        "node": "nsDeb",
-        "port": "in"
-      }
-    },
-    {
-      "from": {
-        "node": "nsPos",
-        "port": "value"
-      },
-      "to": {
-        "node": "curLo",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "tgtLo",
-        "port": "out"
-      },
-      "to": {
-        "node": "needsA",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "curLo",
-        "port": "out"
-      },
-      "to": {
-        "node": "needsA",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "needsA",
-        "port": "out"
-      },
-      "to": {
-        "node": "needsN",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "prevLo",
-        "port": "out"
-      },
-      "to": {
-        "node": "needsN",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "needsN",
-        "port": "out"
-      },
-      "to": {
-        "node": "freeShift",
-        "port": "in"
-      }
-    },
-    {
-      "from": {
-        "node": "freeShift",
-        "port": "out"
-      },
-      "to": {
-        "node": "allowed",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "nsDeb",
-        "port": "out"
-      },
-      "to": {
-        "node": "allowed",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "swValid",
-        "port": "out"
-      },
-      "to": {
-        "node": "accept",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "allowed",
-        "port": "out"
-      },
-      "to": {
-        "node": "accept",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "n14",
-        "port": "out"
-      },
-      "to": {
-        "node": "tgtLo",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "swDeb",
-        "port": "out"
-      },
-      "to": {
-        "node": "n13",
-        "port": "in"
-      }
-    },
-    {
-      "from": {
-        "node": "n15",
-        "port": "value"
-      },
-      "to": {
-        "node": "prevLo",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
         "node": "swDeb",
         "port": "out"
       },
       "to": {
         "node": "n16",
         "port": "in"
-      }
-    },
-    {
-      "from": {
-        "node": "n17",
-        "port": "out"
-      },
-      "to": {
-        "node": "swValid",
-        "port": "a"
       }
     },
     {
@@ -970,11 +829,181 @@
     },
     {
       "from": {
-        "node": "accept",
+        "node": "nsIn",
+        "port": "value"
+      },
+      "to": {
+        "node": "nsDeb",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "nsPos",
+        "port": "value"
+      },
+      "to": {
+        "node": "permit1",
+        "port": "tcasePosition"
+      }
+    },
+    {
+      "from": {
+        "node": "nsDeb",
         "port": "out"
       },
       "to": {
+        "node": "permit1",
+        "port": "out"
+      }
+    },
+    {
+      "from": {
+        "node": "n15",
+        "port": "value"
+      },
+      "to": {
+        "node": "permit1",
+        "port": "commandedGear"
+      }
+    },
+    {
+      "from": {
+        "node": "n17",
+        "port": "out"
+      },
+      "to": {
+        "node": "permit1",
+        "port": "gearChanged"
+      }
+    },
+    {
+      "from": {
+        "node": "permit1",
+        "port": "I"
+      },
+      "to": {
         "node": "n18",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "upTimer",
+        "port": "Q"
+      },
+      "to": {
+        "node": "posTxt",
+        "port": "value8"
+      }
+    },
+    {
+      "from": {
+        "node": "map",
+        "port": "value"
+      },
+      "to": {
+        "node": "encInRange",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "targetV",
+        "port": "matched"
+      },
+      "to": {
+        "node": "servoEnable",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "servoEnable",
+        "port": "out"
+      },
+      "to": {
+        "node": "servo1",
+        "port": "enable"
+      }
+    },
+    {
+      "from": {
+        "node": "n14",
+        "port": "out"
+      },
+      "to": {
+        "node": "servoEnable",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "encInRange",
+        "port": "out"
+      },
+      "to": {
+        "node": "n13",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "n21",
+        "port": "out"
+      },
+      "to": {
+        "node": "posTxt",
+        "port": "value5"
+      }
+    },
+    {
+      "from": {
+        "node": "sw",
+        "port": "value"
+      },
+      "to": {
+        "node": "n20",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "n23",
+        "port": "out"
+      },
+      "to": {
+        "node": "posTxt",
+        "port": "value7"
+      }
+    },
+    {
+      "from": {
+        "node": "guard1",
+        "port": "MotorB"
+      },
+      "to": {
+        "node": "n22",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "n25",
+        "port": "out"
+      },
+      "to": {
+        "node": "posTxt",
+        "port": "value6"
+      }
+    },
+    {
+      "from": {
+        "node": "guard1",
+        "port": "MotorA"
+      },
+      "to": {
+        "node": "n24",
         "port": "in"
       }
     }
@@ -1045,14 +1074,6 @@
   ],
   "ui": {
     "nodes": {
-      "accept": {
-        "x": 1427.098098709053,
-        "y": 1762.661612651172
-      },
-      "allowed": {
-        "x": 1185.1882974387454,
-        "y": 1715.8584971488274
-      },
       "cmdPrev": {
         "x": 720.6729482870046,
         "y": 709.8379938047018
@@ -1069,17 +1090,14 @@
         "x": 1213.3716977318754,
         "y": 508.0230186391252
       },
-      "curLo": {
-        "x": 239.45987736794774,
-        "y": 1567.1596142666997
-      },
       "enc": {
         "x": 0,
         "y": 0
       },
-      "freeShift": {
-        "x": 960.6977519797897,
-        "y": 1613.8099637536623
+      "encInRange": {
+        "x": 492.113311974555,
+        "y": 113.47294263810903,
+        "commentExpanded": true
       },
       "guard1": {
         "x": 1279.1999999999998,
@@ -1130,40 +1148,40 @@
         "y": 129.11189328947432
       },
       "n10": {
-        "x": 1619.9504680891748,
-        "y": 676.8446232046148
+        "x": 644.7295345984415,
+        "y": 1554.517800978214
       },
       "n11": {
         "x": 1257.9856032658115,
         "y": 143.0992802437986
       },
       "n12": {
-        "x": 1524.4553456936699,
-        "y": 526.9052700215167
+        "x": 643.6123337462355,
+        "y": 1478.7325290077079
       },
       "n13": {
-        "x": 755.6038337045048,
-        "y": 579.4425282803245
+        "x": 722.401465088792,
+        "y": 151.25002885712337
       },
       "n14": {
-        "x": 84.02771189266701,
-        "y": 1438.739709326065
+        "x": 423.08718623010253,
+        "y": 1220.3424474980563
       },
       "n15": {
-        "x": -1.1713600744987502,
-        "y": 1712.34849444848
+        "x": 1716.650447796346,
+        "y": 695.3848723355648
       },
       "n16": {
         "x": 754.9262475037247,
         "y": 618.4665888993887
       },
       "n17": {
-        "x": 1028.5562309776433,
-        "y": 1515.1910321669395
+        "x": 1858.2713277602943,
+        "y": 811.467452441844
       },
       "n18": {
-        "x": 1703.6219237068458,
-        "y": 1806.777194207834
+        "x": 2337.5619939971093,
+        "y": 578.0205888895177
       },
       "n19": {
         "x": 761.6405298503078,
@@ -1173,21 +1191,45 @@
         "x": 627.8871043641204,
         "y": 985.9119354432644
       },
+      "n20": {
+        "x": 294.37411451374504,
+        "y": 673.5901112884935
+      },
+      "n21": {
+        "x": 642.695521030777,
+        "y": 1590.0256496959473
+      },
+      "n22": {
+        "x": 1535.5029493931956,
+        "y": 1165.7344979472753
+      },
+      "n23": {
+        "x": 646.681146216058,
+        "y": 1661.3345023610884
+      },
+      "n24": {
+        "x": 1526.4993799439662,
+        "y": 998.4267622190044
+      },
+      "n25": {
+        "x": 646.6811462160581,
+        "y": 1624.2574617547923
+      },
       "n3": {
         "x": 296.27692184890446,
         "y": 184.32006691553931
       },
       "n4": {
-        "x": 1563.1984958851478,
-        "y": 451.0704729146811
+        "x": 642.7504632900792,
+        "y": 1435.7614724382709
       },
       "n5": {
         "x": 249.39485785427334,
         "y": 951.7054301960787
       },
       "n6": {
-        "x": 1561.9647573589734,
-        "y": 601.5865731079704
+        "x": 644.044704805243,
+        "y": 1518.0221115154245
       },
       "n7": {
         "x": 754.1108600960711,
@@ -1199,16 +1241,8 @@
         "y": 1043.0020811329916
       },
       "n9": {
-        "x": 1526.3142324448809,
-        "y": 1198.4531354309788
-      },
-      "needsA": {
-        "x": 502.5941625997712,
-        "y": 1488.1541935629582
-      },
-      "needsN": {
-        "x": 733.0364293244679,
-        "y": 1610.6493699023874
+        "x": 1528.8422124862195,
+        "y": 1222.890275830583
       },
       "note": {
         "x": 0,
@@ -1216,32 +1250,28 @@
         "commentExpanded": true
       },
       "nsDeb": {
-        "x": 664.5667406787738,
-        "y": 1815.6359003234454
+        "x": 1698.9557287943753,
+        "y": 554.8433815791022
       },
       "nsIn": {
-        "x": 99.74622848435689,
-        "y": 1884.808175666097
-      },
-      "nsLow": {
-        "x": 382.15648458156517,
-        "y": 1880.3752163801503
+        "x": 1483.3430704024088,
+        "y": 554.8487601432707
       },
       "nsPos": {
-        "x": 12.105915004892779,
-        "y": 1559.9207424604267
+        "x": 1696.112036481598,
+        "y": 421.93255851585354
+      },
+      "permit1": {
+        "x": 2065.045919038602,
+        "y": 538.0198834844512
       },
       "posTxt": {
-        "x": 1722.5240549704693,
-        "y": 490.57744639914256
+        "x": 808.8173024856361,
+        "y": 1482.009726032968
       },
       "posW": {
         "x": 720,
         "y": 0
-      },
-      "prevLo": {
-        "x": 241.08507351027953,
-        "y": 1694.0059718029859
       },
       "relA": {
         "x": 1680,
@@ -1254,6 +1284,10 @@
       "servo1": {
         "x": 768,
         "y": 1008
+      },
+      "servoEnable": {
+        "x": 557.4888734300541,
+        "y": 1172.2332116947407
       },
       "settle": {
         "x": 480,
@@ -1276,25 +1310,22 @@
         "y": 660,
         "commentExpanded": true
       },
-      "swValid": {
-        "x": 1246.7557658091537,
-        "y": 1485.159870304213
-      },
       "targetV": {
         "x": 327.5954353583895,
         "y": 1017.2723393664428
       },
-      "tgtLo": {
-        "x": 241.00577934272957,
-        "y": 1408.286276395742
-      },
       "tick": {
-        "x": 1722.5240549704693,
-        "y": 650.5774463991426
+        "x": 808.8173024856361,
+        "y": 1642.009726032968,
+        "commentExpanded": true
       },
       "txP": {
-        "x": 1982.5240549704693,
-        "y": 550.5774463991426
+        "x": 1068.817302485636,
+        "y": 1542.009726032968
+      },
+      "upTimer": {
+        "x": 407.698808126498,
+        "y": 1696.875221781423
       }
     },
     "groups": [
@@ -1310,10 +1341,10 @@
       {
         "id": "g2",
         "label": "Serial telemetry",
-        "x": 1438.5240549704693,
-        "y": 412.57744639914256,
-        "width": 748,
-        "height": 382,
+        "x": 370.59998671382436,
+        "y": 1405.2434645591427,
+        "width": 904.6847928241611,
+        "height": 400.50607789261744,
         "task": "main"
       },
       {
@@ -1345,11 +1376,11 @@
       },
       {
         "id": "g7",
-        "label": "Neutral Saefty",
-        "x": -25.17136007449875,
-        "y": 1370.286276395742,
-        "width": 1797.739136689403,
-        "height": 650.4988806312296,
+        "label": "Neutral safety (D10 low = P/N)",
+        "x": 1438.1429133562424,
+        "y": 371.1203839639529,
+        "width": 991.5019821343892,
+        "height": 509.89681615033317,
         "task": "main"
       }
     ]
@@ -1672,6 +1703,42 @@
           "properties": {
             "type": "bool"
           }
+        },
+        {
+          "id": "n1",
+          "type": "connector",
+          "name": "A",
+          "properties": {
+            "direction": "in",
+            "partner": "n2"
+          }
+        },
+        {
+          "id": "n2",
+          "type": "connector",
+          "name": "A",
+          "properties": {
+            "direction": "out",
+            "partner": "n1"
+          }
+        },
+        {
+          "id": "n3",
+          "type": "connector",
+          "name": "B",
+          "properties": {
+            "direction": "in",
+            "partner": "n4"
+          }
+        },
+        {
+          "id": "n4",
+          "type": "connector",
+          "name": "B",
+          "properties": {
+            "direction": "out",
+            "partner": "n3"
+          }
         }
       ],
       "connections": [
@@ -1737,16 +1804,6 @@
         },
         {
           "from": {
-            "node": "noFault",
-            "port": "out"
-          },
-          "to": {
-            "node": "runDn",
-            "port": "b"
-          }
-        },
-        {
-          "from": {
             "node": "in_changed",
             "port": "value"
           },
@@ -1777,32 +1834,12 @@
         },
         {
           "from": {
-            "node": "in_up",
-            "port": "value"
-          },
-          "to": {
-            "node": "runUp",
-            "port": "a"
-          }
-        },
-        {
-          "from": {
             "node": "in_down",
             "port": "value"
           },
           "to": {
             "node": "moving",
             "port": "b"
-          }
-        },
-        {
-          "from": {
-            "node": "in_down",
-            "port": "value"
-          },
-          "to": {
-            "node": "runDn",
-            "port": "a"
           }
         },
         {
@@ -1834,13 +1871,63 @@
             "node": "out_fault",
             "port": "value"
           }
+        },
+        {
+          "from": {
+            "node": "in_up",
+            "port": "value"
+          },
+          "to": {
+            "node": "n1",
+            "port": "in"
+          }
+        },
+        {
+          "from": {
+            "node": "n2",
+            "port": "out"
+          },
+          "to": {
+            "node": "runUp",
+            "port": "a"
+          }
+        },
+        {
+          "from": {
+            "node": "in_down",
+            "port": "value"
+          },
+          "to": {
+            "node": "n3",
+            "port": "in"
+          }
+        },
+        {
+          "from": {
+            "node": "noFault",
+            "port": "out"
+          },
+          "to": {
+            "node": "runDn",
+            "port": "a"
+          }
+        },
+        {
+          "from": {
+            "node": "n4",
+            "port": "out"
+          },
+          "to": {
+            "node": "runDn",
+            "port": "b"
+          }
         }
       ],
       "ui": {
         "nodes": {
           "fault": {
-            "x": 1226.2693682955896,
-            "y": 1479.3802145411207
+            "x": 1342.957719981304,
+            "y": 819.6002821125488
           },
           "in_changed": {
             "x": 260,
@@ -1855,40 +1942,351 @@
             "y": 1020
           },
           "moving": {
-            "x": 588.7008343265793,
-            "y": 1332.419547079857
+            "x": 575.6142902122936,
+            "y": 1109.9482971369996
+          },
+          "n1": {
+            "x": 588.8050993142856,
+            "y": 1216.9006819142853
+          },
+          "n2": {
+            "x": 1831.6966186285717,
+            "y": 889.7370790571423
+          },
+          "n3": {
+            "x": 588.8050993142858,
+            "y": 1260.5224956285706
+          },
+          "n4": {
+            "x": 1833.1506790857145,
+            "y": 1195.0897750571426
           },
           "noChange": {
-            "x": 488.15256257449334,
-            "y": 1496.8772348033374
+            "x": 575.0326748887792,
+            "y": 1018.491344403337
           },
           "noFault": {
-            "x": 1440,
-            "y": 1560
+            "x": 1591.5858026571434,
+            "y": 1025.269266885714
           },
           "out_MotorA": {
-            "x": 1660,
-            "y": 940
+            "x": 2244.5323037714293,
+            "y": 957.8122405999997
           },
           "out_MotorB": {
-            "x": 1660,
-            "y": 1020
+            "x": 2245.9863642285723,
+            "y": 1090.521932171428
           },
           "runDn": {
-            "x": 1440,
-            "y": 1089.9642431466032
+            "x": 1971.8226122000003,
+            "y": 1102.3237570323172
           },
           "runUp": {
-            "x": 1440,
-            "y": 940
+            "x": 1971.8226122000003,
+            "y": 952.3595138857139
           },
           "timing": {
-            "x": 720,
-            "y": 1560
+            "x": 841.0505330571432,
+            "y": 1068.8910805999997
           },
           "tmo": {
-            "x": 960,
-            "y": 1560
+            "x": 1099.9533190000002,
+            "y": 1049.988294657143
+          }
+        }
+      }
+    },
+    {
+      "id": "shiftPermit",
+      "name": "Shift Permit",
+      "description": "Accept a switch request when it is a valid position (non-zero) and either the shift stays within 2HI/4HI (request, actual and current command all \u003C 4) or the transmission is in Park/Neutral. Codes: 2 2HI, 3 4HI, 4 4LO, 5 N.",
+      "nodes": [
+        {
+          "id": "in_tcasePosition",
+          "type": "subflow-input",
+          "name": "tcasePosition",
+          "properties": {
+            "type": "int32"
+          }
+        },
+        {
+          "id": "in_out",
+          "type": "subflow-input",
+          "name": "out",
+          "properties": {
+            "type": "bool"
+          }
+        },
+        {
+          "id": "in_commandedGear",
+          "type": "subflow-input",
+          "name": "commandedGear",
+          "properties": {
+            "type": "int32"
+          }
+        },
+        {
+          "id": "in_H",
+          "type": "subflow-input",
+          "name": "gearChanged",
+          "properties": {
+            "type": "int32"
+          }
+        },
+        {
+          "id": "swValid",
+          "type": "compare",
+          "properties": {
+            "operator": "!=",
+            "type": "int32"
+          },
+          "inputs": {
+            "b": "0"
+          }
+        },
+        {
+          "id": "tgtLo",
+          "type": "compare",
+          "properties": {
+            "operator": "\u003C",
+            "type": "int32"
+          },
+          "inputs": {
+            "b": "4"
+          }
+        },
+        {
+          "id": "curLo",
+          "type": "compare",
+          "properties": {
+            "operator": "\u003C",
+            "type": "int32"
+          },
+          "inputs": {
+            "b": "4"
+          }
+        },
+        {
+          "id": "prevLo",
+          "type": "compare",
+          "properties": {
+            "operator": "\u003C",
+            "type": "int32"
+          },
+          "inputs": {
+            "b": "4"
+          }
+        },
+        {
+          "id": "allowed",
+          "type": "or"
+        },
+        {
+          "id": "accept",
+          "type": "and"
+        },
+        {
+          "id": "freeA",
+          "type": "and"
+        },
+        {
+          "id": "free",
+          "type": "and"
+        },
+        {
+          "id": "out_I",
+          "type": "subflow-output",
+          "name": "I",
+          "properties": {
+            "type": "bool"
+          }
+        }
+      ],
+      "connections": [
+        {
+          "from": {
+            "node": "swValid",
+            "port": "out"
+          },
+          "to": {
+            "node": "accept",
+            "port": "a"
+          }
+        },
+        {
+          "from": {
+            "node": "allowed",
+            "port": "out"
+          },
+          "to": {
+            "node": "accept",
+            "port": "b"
+          }
+        },
+        {
+          "from": {
+            "node": "tgtLo",
+            "port": "out"
+          },
+          "to": {
+            "node": "freeA",
+            "port": "a"
+          }
+        },
+        {
+          "from": {
+            "node": "curLo",
+            "port": "out"
+          },
+          "to": {
+            "node": "freeA",
+            "port": "b"
+          }
+        },
+        {
+          "from": {
+            "node": "freeA",
+            "port": "out"
+          },
+          "to": {
+            "node": "free",
+            "port": "a"
+          }
+        },
+        {
+          "from": {
+            "node": "prevLo",
+            "port": "out"
+          },
+          "to": {
+            "node": "free",
+            "port": "b"
+          }
+        },
+        {
+          "from": {
+            "node": "free",
+            "port": "out"
+          },
+          "to": {
+            "node": "allowed",
+            "port": "a"
+          }
+        },
+        {
+          "from": {
+            "node": "in_tcasePosition",
+            "port": "value"
+          },
+          "to": {
+            "node": "curLo",
+            "port": "a"
+          }
+        },
+        {
+          "from": {
+            "node": "in_out",
+            "port": "value"
+          },
+          "to": {
+            "node": "allowed",
+            "port": "b"
+          }
+        },
+        {
+          "from": {
+            "node": "in_commandedGear",
+            "port": "value"
+          },
+          "to": {
+            "node": "prevLo",
+            "port": "a"
+          }
+        },
+        {
+          "from": {
+            "node": "in_H",
+            "port": "value"
+          },
+          "to": {
+            "node": "swValid",
+            "port": "a"
+          }
+        },
+        {
+          "from": {
+            "node": "in_H",
+            "port": "value"
+          },
+          "to": {
+            "node": "tgtLo",
+            "port": "a"
+          }
+        },
+        {
+          "from": {
+            "node": "accept",
+            "port": "out"
+          },
+          "to": {
+            "node": "out_I",
+            "port": "value"
+          }
+        }
+      ],
+      "ui": {
+        "nodes": {
+          "accept": {
+            "x": 1971.0500145617955,
+            "y": 172.879493943434
+          },
+          "allowed": {
+            "x": 1684.0613252373932,
+            "y": 53.95015755453815
+          },
+          "curLo": {
+            "x": 675.2224618908627,
+            "y": -130.81183577086563
+          },
+          "free": {
+            "x": 1327.993626721033,
+            "y": -52.23319426702868
+          },
+          "freeA": {
+            "x": 1000.420373527945,
+            "y": -44.04386293720148
+          },
+          "in_H": {
+            "x": 19.45987736794774,
+            "y": 126.83517537985335
+          },
+          "in_commandedGear": {
+            "x": 19.45987736794774,
+            "y": 46.835175379853354
+          },
+          "in_out": {
+            "x": 19.45987736794774,
+            "y": -33.164824620146646
+          },
+          "in_tcasePosition": {
+            "x": 19.45987736794774,
+            "y": -113.16482462014665
+          },
+          "out_I": {
+            "x": 2296.303168419004,
+            "y": 175.3400589260591
+          },
+          "prevLo": {
+            "x": 676.8476580331944,
+            "y": 245.47103566474433
+          },
+          "swValid": {
+            "x": 672.7512579203485,
+            "y": 427.3086306347918
+          },
+          "tgtLo": {
+            "x": 676.7683638656446,
+            "y": 85.97222680896562
           }
         }
       }
