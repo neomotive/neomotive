@@ -44,7 +44,7 @@
       "type": "to-text",
       "properties": {
         "format": "{0.000}V p{} c{} flt{} sw{0.000}V A{} B{} up{}\\n",
-        "type": "int32",
+        "type": "bool",
         "types": "float32,int32,int32,bool,float32,bool,bool,bool"
       }
     },
@@ -854,7 +854,7 @@
       },
       "to": {
         "node": "permit1",
-        "port": "out"
+        "port": "neutralSafety"
       }
     },
     {
@@ -1316,8 +1316,7 @@
       },
       "tick": {
         "x": 808.8173024856361,
-        "y": 1642.009726032968,
-        "commentExpanded": true
+        "y": 1642.009726032968
       },
       "txP": {
         "x": 1068.817302485636,
@@ -2012,7 +2011,7 @@
         {
           "id": "in_out",
           "type": "subflow-input",
-          "name": "out",
+          "name": "neutralSafety",
           "properties": {
             "type": "bool"
           }
