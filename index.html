@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neomotive — bringing new tech to old rides</title>
+  <meta name="description" content="Open-source controllers, diagnostics and CAN tools for custom and restored vehicles.">
+  <link rel="icon" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/img/logo.png" alt="">Neomotive</a>
+      <nav>
+        <a href="#controllers">Controllers</a>
+        <a href="#diagnostics">CAN &amp; Diagnostics</a>
+        <a href="https://www.youtube.com/playlist?list=PLAwEsukSUlco">YouTube</a>
+        <a href="https://github.com/neomotive/neomotive">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero hero-home">
+      <div>
+        <p class="eyebrow">Open hardware &amp; firmware</p>
+        <h1>Bringing new tech to old rides.</h1>
+        <p class="lede">Replacement control modules, diagnostics and CAN bus tools for custom builds and
+          restorations. Each project ships with its schematic, its source and a build video.</p>
+        <div class="actions">
+          <a class="btn primary" href="products/np263hd-tccm.html">See the NP263HD controller</a>
+          <a class="btn" href="https://github.com/neomotive/neomotive">Browse the repo</a>
+        </div>
+      </div>
+      <img src="assets/img/logo.png" alt="Neomotive logo">
+    </div>
+
+    <section id="controllers">
+      <div class="section-head"><h2>Controllers</h2></div>
+      <div class="grid">
+        <a class="card" href="products/np263hd-tccm.html">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/8AIvCJJlHE0/hqdefault.jpg" alt=""></div>
+          <div class="body">
+            <h3>NP263HD Transfer Case Controller</h3>
+            <p>A drop-in replacement TCCM for the New Process NP263HD electric-shift transfer case,
+              with a neutral-safety interlock for 4LO.</p>
+            <div class="tags"><span class="status done">Complete</span><span class="tag">Arduino Nano</span><span class="tag">SMFlow</span><span class="tag">Video series</span></div>
+          </div>
+        </a>
+        <a class="card" href="products/bw4419-mp3023-controller.html">
+          <div class="thumb"><span class="ph">BW4419 · MP3023NQH</span></div>
+          <div class="body">
+            <h3>BW4419 / MP3023NQH Transfer Case Controller</h3>
+            <p>Control a Borg Warner BW4419 or Magna MP3023NQH three-position transfer case in a custom build.</p>
+            <div class="tags"><span class="tag">Meadow F7</span><span class="tag">C#</span></div>
+          </div>
+        </a>
+        <a class="card" href="products/tcase-switch-converter.html">
+          <div class="thumb"><img src="assets/img/tcase-switch-converter.jpg" alt="Switch converter board"></div>
+          <div class="body">
+            <h3>Transfer Case Switch Converter</h3>
+            <p>Use a GM-style (Dorman 601-604) selector switch to drive a Ford transfer case controller.</p>
+            <div class="tags"><span class="tag">Arduino</span></div>
+          </div>
+        </a>
+        <a class="card" href="products/glow-plug-controller.html">
+          <div class="thumb"><img src="assets/img/glow-plug-board.png" alt="Glow plug controller board"></div>
+          <div class="body">
+            <h3>Glow Plug Controller</h3>
+            <p>Six-channel diesel glow plug controller with per-plug current sensing, temperature-adaptive
+              timing and fault blink codes.</p>
+            <div class="tags"><span class="tag">Arduino</span><span class="tag">BTS50010</span></div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="diagnostics">
+      <div class="section-head"><h2>CAN &amp; Diagnostics</h2></div>
+      <div class="grid">
+        <a class="card" href="products/module-simulator.html">
+          <div class="thumb"><img src="assets/img/simulator.png" alt="Module Simulator screenshot"></div>
+          <div class="body">
+            <h3>CAN Module Simulator</h3>
+            <p>Simulates J1979 vehicle modules (PCM, TCU and more) on a real CAN bus, including live
+              data and fault codes, for developing and testing diagnostic tools.</p>
+            <div class="tags"><span class="tag">.NET</span><span class="tag">Avalonia</span><span class="tag">Raspberry Pi</span></div>
+          </div>
+        </a>
+        <a class="card" href="products/scantool.html">
+          <div class="thumb"><span class="ph">SCAN TOOL</span></div>
+          <div class="body">
+            <h3>Scan Tool</h3>
+            <p>A touch-first OBD-II / UDS diagnostic tool for reading live data and fault codes,
+              running on desktop or a Raspberry Pi.</p>
+            <div class="tags"><span class="tag">.NET</span><span class="tag">Avalonia</span><span class="tag">Raspberry Pi</span></div>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Neomotive</span>
+      <a href="https://github.com/neomotive/neomotive">GitHub</a>
+      <a href="https://www.youtube.com/playlist?list=PLAwEsukSUlco">YouTube</a>
+      <a href="https://github.com/neomotive/neomotive/blob/main/LICENSE">License</a>
+    </div>
+  </footer>
+</body>
+</html>

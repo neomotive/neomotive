@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NP263HD Transfer Case Controller — Neomotive</title>
+  <meta name="description" content="An open-source replacement transfer case control module (TCCM) for the NP263HD electric-shift transfer case.">
+  <link rel="icon" href="../assets/img/logo.png">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../assets/img/logo.png" alt="">Neomotive</a>
+      <nav>
+        <a href="#videos">Videos</a>
+        <a href="#how">How it works</a>
+        <a href="#hardware">Hardware</a>
+        <a href="#files">Files</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <p class="eyebrow">Transfer case controller · <span class="status done">Complete</span></p>
+      <h1>NP263HD Transfer Case Controller</h1>
+      <p class="lede">A replacement Transfer Case Control Module (TCCM) for the New Process NP263HD
+        electric-shift transfer case. It reads the in-dash selector, drives the shift motor to the
+        requested range, confirms the position from the encoder, and won't shift into 4LO unless
+        the transmission is in park or neutral.</p>
+      <div class="actions">
+        <a class="btn primary" href="#videos">Watch the build</a>
+        <a class="btn" href="https://github.com/neomotive/neomotive/blob/main/software/arduino/np263hd-tccm/doc/np263-tccm-schematic.pdf">Schematic (PDF)</a>
+        <a class="btn" href="https://github.com/neomotive/neomotive/tree/main/software/arduino/np263hd-tccm/smflow/np263hd-tccm">SMFlow project</a>
+      </div>
+    </div>
+
+    <section id="videos">
+      <div class="section-head">
+        <h2>The build series</h2>
+        <a href="https://www.youtube.com/playlist?list=PLAwEsukSUlco">Open on YouTube →</a>
+      </div>
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLAwEsukSUlco"
+          title="NP263HD TCCM playlist" loading="lazy"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <ol class="episodes">
+        <li><a href="https://www.youtube.com/watch?v=8AIvCJJlHE0&amp;list=PLAwEsukSUlco">
+          <img src="https://i.ytimg.com/vi/8AIvCJJlHE0/mqdefault.jpg" alt="" loading="lazy">
+          <span class="ep">EP1</span>Building a replacement transfer case controller</a></li>
+        <li><a href="https://www.youtube.com/watch?v=J5G_liUKjqU&amp;list=PLAwEsukSUlco">
+          <img src="https://i.ytimg.com/vi/J5G_liUKjqU/mqdefault.jpg" alt="" loading="lazy">
+          <span class="ep">EP2</span>Building a replacement transfer case controller, part 2</a></li>
+        <li><a href="https://www.youtube.com/watch?v=XoPDN2UtsL4&amp;list=PLAwEsukSUlco">
+          <img src="https://i.ytimg.com/vi/XoPDN2UtsL4/mqdefault.jpg" alt="" loading="lazy">
+          <span class="ep">EP3</span>Controlling the in-cab switch indicator LEDs</a></li>
+        <li><a href="https://www.youtube.com/watch?v=VnJGW_KkHl0&amp;list=PLAwEsukSUlco">
+          <img src="https://i.ytimg.com/vi/VnJGW_KkHl0/mqdefault.jpg" alt="" loading="lazy">
+          <span class="ep">EP4</span>Reading the transfer case gear and updating the switch LED</a></li>
+        <li><a href="https://www.youtube.com/watch?v=HQ0Yjc-q9u4&amp;list=PLAwEsukSUlco">
+          <img src="https://i.ytimg.com/vi/HQ0Yjc-q9u4/mqdefault.jpg" alt="" loading="lazy">
+          <span class="ep">Bonus</span>Testing the neutral-safety circuit with SMFlow in 30 seconds</a></li>
+      </ol>
+    </section>
+
+    <section id="how">
+      <h2>How it works</h2>
+      <div class="cols">
+        <div class="panel">
+          <h3>1 · Read the selector</h3>
+          <p>The GM 15284156 in-dash switch is a resistor ladder. The controller reads it on an analog
+            input and maps each voltage band to a requested range.</p>
+        </div>
+        <div class="panel">
+          <h3>2 · Drive the motor</h3>
+          <p>Two relays wired as an H-bridge run the shift motor forward or reverse at full 12 V.
+            With both relays off, both motor leads are grounded, which brakes the motor.</p>
+        </div>
+        <div class="panel">
+          <h3>3 · Confirm position</h3>
+          <p>The shift motor's encoder gives a voltage for each range. The motor stops when the encoder
+            reports the target range. A timeout guards against a stalled shift.</p>
+        </div>
+        <div class="panel">
+          <h3>4 · Show the result</h3>
+          <p>The range indicator lamps in the switch light up to show the range the transfer case is
+            actually in, not just the one requested.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:32px">Ranges</h3>
+      <div class="ranges">
+        <span>2HI</span><span>4HI</span><span class="lock">4LO</span><span>N</span>
+      </div>
+      <p style="color:var(--muted);max-width:720px">
+        <strong style="color:var(--warn)">4LO neutral-safety interlock.</strong>
+        A Dakota Digital GS3000 sending unit grounds a relay when the transmission is in park or
+        neutral. If you select 4LO without that signal, the controller holds the shift as pending and
+        completes it once park or neutral is detected. The other ranges are not interlocked.
+      </p>
+    </section>
+
+    <section id="hardware">
+      <h2>Hardware</h2>
+      <table class="spec">
+        <tr><th>Microcontroller</th><td>Arduino Nano (ATmega328, 5 V)</td></tr>
+        <tr><th>Power</th><td>12 V in → LM2596 buck → 5 V, with ferrite beads, a TVS diode and reverse-polarity protection. The motor runs from switched raw 12 V.</td></tr>
+        <tr><th>Motor driver</th><td>2-relay module (active-low, opto-isolated) wired as an H-bridge</td></tr>
+        <tr><th>Analog inputs</th><td>Selector switch ladder and shift motor encoder, read directly against the 5 V rail with no voltage dividers</td></tr>
+        <tr><th>Digital I/O</th><td>Neutral-safety input (active-low), 2 relay outputs, 4 range indicator lamps</td></tr>
+        <tr><th>In-dash switch</th><td>GM 15284156</td></tr>
+        <tr><th>Neutral safety</th><td>Dakota Digital GS3000</td></tr>
+        <tr><th>Firmware</th><td>Built in <a href="https://github.com/state-machine-flow/SMFlow-Public">SMFlow</a>, a node-and-wire graph compiled to C++ for the <code>atmega328-nano</code> target</td></tr>
+      </table>
+    </section>
+
+    <section id="files">
+      <h2>Files &amp; source</h2>
+      <ul class="links">
+        <li><a href="https://github.com/neomotive/neomotive/blob/main/software/arduino/np263hd-tccm/doc/np263-tccm-schematic.pdf">Schematic<small>np263-tccm-schematic.pdf</small></a></li>
+        <li><a href="https://github.com/neomotive/neomotive/tree/main/software/arduino/np263hd-tccm/smflow/np263hd-tccm">Controller firmware (SMFlow)<small>smflow/np263hd-tccm</small></a></li>
+        <li><a href="https://github.com/neomotive/neomotive/tree/main/software/arduino/np263hd-tccm/smflow">Test &amp; bring-up projects<small>H-bridge, position, LED and neutral-safety tests</small></a></li>
+        <li><a href="https://github.com/neomotive/neomotive/blob/main/software/arduino/np263hd-tccm/doc/controller-circuit.md">Controller circuit<small>Pin map, relay truth table, power and protection</small></a></li>
+        <li><a href="https://github.com/neomotive/neomotive/blob/main/software/arduino/np263hd-tccm/doc/switch-characterization.md">Switch characterization<small>GM 15284156 voltage per range</small></a></li>
+        <li><a href="https://github.com/neomotive/neomotive/blob/main/software/arduino/np263hd-tccm/doc/motor-characterization.md">Motor characterization<small>Direction, current and encoder output per range</small></a></li>
+        <li><a href="https://github.com/neomotive/neomotive/tree/main/software/arduino/np263hd-tccm">Project folder on GitHub<small>software/arduino/np263hd-tccm</small></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a href="../">← All projects</a>
+      <a href="https://github.com/neomotive/neomotive">GitHub</a>
+      <a href="https://www.youtube.com/playlist?list=PLAwEsukSUlco">YouTube</a>
+    </div>
+  </footer>
+</body>
+</html>
